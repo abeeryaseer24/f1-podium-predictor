@@ -57,6 +57,28 @@ def apply_style(dark):
 .stApp h2, .stApp h3 {{ font-family: 'Saira Condensed', sans-serif; font-weight: 800; letter-spacing: .5px; }}
 [data-testid="stHeader"] {{ background: var(--pp-bg); border-bottom: 1px solid var(--pp-border); }}
 [data-testid="stHeader"] a, [data-testid="stHeader"] span, [data-testid="stHeader"] p {{ color: var(--pp-text) !important; }}
+
+/* The page scrolls inside stMain, whose scrollbar runs down the right edge of the window,
+   but the header is laid over the full window width and is opaque — so it hid the top of
+   the scrollbar, arrow included. Give that scrollbar a fixed, themed width, always keep
+   its gutter (so the header edge doesn't jump between short and long pages), and stop
+   the header at the gutter. Only for mouse devices: touch screens use overlay scrollbars
+   that take no room. Streamlit sets scrollbar-width/-color on stMain, and Chromium ignores
+   ::-webkit-scrollbar while either is set, so both go back to auto; Firefox has no
+   ::-webkit-scrollbar and gets its own thin scrollbar and offset. */
+@media (hover: hover) and (pointer: fine) {{
+  [data-testid="stMain"] {{ scrollbar-gutter: stable; scrollbar-width: auto; scrollbar-color: auto; }}
+  [data-testid="stMain"]::-webkit-scrollbar {{ width: 12px; }}
+  [data-testid="stMain"]::-webkit-scrollbar-track {{ background: var(--pp-bg); }}
+  [data-testid="stMain"]::-webkit-scrollbar-thumb {{ background: var(--pp-border); border-radius: 6px;
+    border: 3px solid var(--pp-bg); }}
+  [data-testid="stMain"]::-webkit-scrollbar-thumb:hover {{ background: var(--pp-muted); }}
+  [data-testid="stHeader"] {{ right: 12px; width: auto; }}
+  @supports (-moz-appearance: none) {{
+    [data-testid="stMain"] {{ scrollbar-width: thin; scrollbar-color: var(--pp-border) var(--pp-bg); }}
+    [data-testid="stHeader"] {{ right: 8px; }}
+  }}
+}}
 [data-baseweb="popover"] a, [data-baseweb="popover"] span {{ color: var(--pp-text) !important; }}
 [data-testid="stMainMenu"], [data-testid="stAppDeployButton"], [data-testid="stDecoration"] {{ display: none; }}
 [data-testid="stSidebar"] {{ background: var(--pp-panel); border-right: 1px solid var(--pp-border); }}
