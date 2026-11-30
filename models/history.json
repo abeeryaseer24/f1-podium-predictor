@@ -112,5 +112,43 @@
         "winner_right": 0.578
       }
     }
+  },
+  {
+    "date": "2026-11-30T00:15:34+00:00",
+    "races_known": 236,
+    "champion_before": "top10",
+    "champion_after": "top10",
+    "changed": false,
+    "reason": "No challenger was clearly better, so the champion stays (retrained on the newest races).",
+    "results": {
+      "top10": {
+        "label": "Learns from the first 10 finishers",
+        "podium_hits": 2.054,
+        "places_off": 3.306,
+        "order_match": 0.672,
+        "winner_right": 0.571
+      },
+      "top5": {
+        "label": "Learns from the first 5 finishers",
+        "podium_hits": 2.012,
+        "places_off": 3.358,
+        "order_match": 0.664,
+        "winner_right": 0.571
+      },
+      "top15-smooth": {
+        "label": "First 15 finishers, stronger smoothing",
+        "podium_hits": 1.994,
+        "places_off": 3.318,
+        "order_match": 0.671,
+        "winner_right": 0.58
+      },
+      "short-term": {
+        "label": "Only this weekend and recent form (no career stats)",
+        "podium_hits": 2.02,
+        "places_off": 3.348,
+        "order_match": 0.666,
+        "winner_right": 0.571
+      }
+    }
   }
 ]
