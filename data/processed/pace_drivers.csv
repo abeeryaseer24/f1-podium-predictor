@@ -1743,3 +1743,25 @@ season,round,race_name,wet,driver,code,team_id,driver_number,pace,pct_off,clean_
 2026,21,Las Vegas Grand Prix,False,bottas,BOT,cadillac,77,99.1706,3.063,42
 2026,21,Las Vegas Grand Prix,False,piastri,PIA,mclaren,81,96.6117,0.404,42
 2026,21,Las Vegas Grand Prix,False,bearman,BEA,haas,87,97.5343,1.362,42
+2026,22,Qatar Grand Prix,False,norris,NOR,mclaren,1,86.74569230769231,0.968,52
+2026,22,Qatar Grand Prix,False,max_verstappen,VER,red_bull,3,86.71084615384615,0.927,52
+2026,22,Qatar Grand Prix,False,bortoleto,BOR,audi,5,88.13058333333333,2.58,49
+2026,22,Qatar Grand Prix,False,hadjar,HAD,red_bull,6,86.71607692307693,0.933,51
+2026,22,Qatar Grand Prix,False,gasly,GAS,alpine,10,87.79658333333333,2.191,50
+2026,22,Qatar Grand Prix,False,perez,PER,cadillac,11,89.53241666666666,4.211,49
+2026,22,Qatar Grand Prix,False,antonelli,ANT,mercedes,12,85.91430769230769,0.0,52
+2026,22,Qatar Grand Prix,False,alonso,ALO,aston_martin,14,89.67600000000002,4.378,30
+2026,22,Qatar Grand Prix,False,leclerc,LEC,ferrari,16,86.80133333333333,1.032,50
+2026,22,Qatar Grand Prix,False,stroll,STR,aston_martin,18,90.5906,5.443,20
+2026,22,Qatar Grand Prix,False,albon,ALB,williams,23,88.84325,3.409,49
+2026,22,Qatar Grand Prix,False,hulkenberg,HUL,audi,27,88.11883333333334,2.566,50
+2026,22,Qatar Grand Prix,False,lawson,LAW,rb,30,88.01050000000002,2.44,49
+2026,22,Qatar Grand Prix,False,arvid_lindblad,LIN,rb,41,90.80533333333335,5.693,9
+2026,22,Qatar Grand Prix,False,colapinto,COL,alpine,43,88.18658333333336,2.645,49
+2026,22,Qatar Grand Prix,False,hamilton,HAM,ferrari,44,87.02491666666667,1.293,50
+2026,22,Qatar Grand Prix,False,rafael_camara,CAM,haas,51,88.79383333333332,3.352,50
+2026,22,Qatar Grand Prix,False,sainz,SAI,williams,55,88.83453846153847,3.399,51
+2026,22,Qatar Grand Prix,False,russell,RUS,mercedes,63,87.01538461538462,1.282,52
+2026,22,Qatar Grand Prix,False,bottas,BOT,cadillac,77,90.83066666666667,5.722,46
+2026,22,Qatar Grand Prix,False,piastri,PIA,mclaren,81,86.91,1.159,52
+2026,22,Qatar Grand Prix,False,bearman,BEA,haas,87,88.15825000000001,2.612,49
