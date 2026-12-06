@@ -3094,19 +3094,19 @@ season,position,driver,driver_name,nationality,constructor,constructor_name,poin
 2025,19.0,bortoleto,Gabriel Bortoleto,Brazilian,sauber,Sauber,19.0,0
 2025,20.0,colapinto,Franco Colapinto,Argentine,alpine,Alpine F1 Team,0.0,0
 2025,21.0,doohan,Jack Doohan,Australian,alpine,Alpine F1 Team,0.0,0
-2026,1.0,antonelli,Andrea Kimi Antonelli,Italian,mercedes,Mercedes,427.0,10
-2026,2.0,max_verstappen,Max Verstappen,Dutch,red_bull,Red Bull,316.0,4
-2026,3.0,russell,George Russell,British,mercedes,Mercedes,282.0,3
-2026,4.0,hamilton,Lewis Hamilton,British,ferrari,Ferrari,275.0,1
-2026,5.0,norris,Lando Norris,British,mclaren,McLaren,274.0,3
-2026,6.0,leclerc,Charles Leclerc,Monegasque,ferrari,Ferrari,256.0,1
-2026,7.0,piastri,Oscar Piastri,Australian,mclaren,McLaren,182.0,0
-2026,8.0,hadjar,Isack Hadjar,French,red_bull,Red Bull,126.0,0
+2026,1.0,antonelli,Andrea Kimi Antonelli,Italian,mercedes,Mercedes,442.0,10
+2026,2.0,max_verstappen,Max Verstappen,Dutch,red_bull,Red Bull,341.0,5
+2026,3.0,russell,George Russell,British,mercedes,Mercedes,292.0,3
+2026,4.0,norris,Lando Norris,British,mclaren,McLaren,286.0,3
+2026,5.0,hamilton,Lewis Hamilton,British,ferrari,Ferrari,283.0,1
+2026,6.0,leclerc,Charles Leclerc,Monegasque,ferrari,Ferrari,262.0,1
+2026,7.0,piastri,Oscar Piastri,Australian,mclaren,McLaren,200.0,0
+2026,8.0,hadjar,Isack Hadjar,French,red_bull,Red Bull,130.0,0
 2026,9.0,lawson,Liam Lawson,New Zealander,"rb, red_bull","RB F1 Team, Red Bull",91.0,0
-2026,10.0,gasly,Pierre Gasly,French,alpine,Alpine F1 Team,52.0,0
+2026,10.0,gasly,Pierre Gasly,French,alpine,Alpine F1 Team,54.0,0
 2026,11.0,arvid_lindblad,Arvid Lindblad,British,rb,RB F1 Team,38.0,0
 2026,12.0,colapinto,Franco Colapinto,Argentine,alpine,Alpine F1 Team,35.0,0
-2026,13.0,bearman,Oliver Bearman,British,haas,Haas F1 Team,23.0,0
+2026,13.0,bearman,Oliver Bearman,British,haas,Haas F1 Team,24.0,0
 2026,14.0,bortoleto,Gabriel Bortoleto,Brazilian,audi,Audi,15.0,0
 2026,15.0,hulkenberg,Nico Hülkenberg,German,audi,Audi,14.0,0
 2026,16.0,sainz,Carlos Sainz,Spanish,williams,Williams,11.0,0

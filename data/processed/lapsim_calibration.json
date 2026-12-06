@@ -1818,5 +1818,25 @@
   "air_density": 1.223,
   "usable": true,
   "problem": ""
+ },
+ "2026_23": {
+  "car": {
+   "mass": 820.0,
+   "power_kw": 628.9384,
+   "wing": 0.6247,
+   "grip": 1.9646,
+   "load_sensitivity": 0.12,
+   "rear_share": 0.56,
+   "rolling": 0.012,
+   "downforce_scale": 1.0,
+   "drag_scale": 1.0
+  },
+  "sim_lap": 87.435,
+  "real_lap": 87.42,
+  "speed_rmse_kmh": 19.24,
+  "length_m": 5228.9,
+  "air_density": 1.225,
+  "usable": true,
+  "problem": ""
  }
 }
