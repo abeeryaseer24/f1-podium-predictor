@@ -1,13 +1,13 @@
 {
-  "trained_at": "2026-11-30T00:15:34+00:00",
-  "trained_on_rows": 4804,
+  "trained_at": "2026-12-06T20:31:57+00:00",
+  "trained_on_rows": 4826,
   "model": "Plackett-Luce ranking model: predicts the whole finishing order",
   "recipe": "top10",
   "recipe_label": "Learns from the first 10 finishers",
   "last_race": {
     "season": 2026,
-    "round": 22,
-    "race_name": "Qatar Grand Prix"
+    "round": 23,
+    "race_name": "Abu Dhabi Grand Prix"
   },
   "features": [
     "log_grid",
@@ -89,58 +89,58 @@
       "grid_places_off": 3.34
     },
     "2026": {
-      "races": 22,
-      "podium_hits": 1.86,
-      "winner_right": 0.727,
-      "order_match": 0.695,
-      "places_off": 3.4,
-      "podium_auc": 0.935,
-      "grid_podium_hits": 1.82,
-      "old_model_podium_hits": 1.82,
-      "grid_winner_right": 0.682,
-      "grid_order_match": 0.644,
-      "grid_places_off": 3.57
+      "races": 23,
+      "podium_hits": 1.87,
+      "winner_right": 0.696,
+      "order_match": 0.699,
+      "places_off": 3.38,
+      "podium_auc": 0.934,
+      "grid_podium_hits": 1.78,
+      "old_model_podium_hits": 1.78,
+      "grid_winner_right": 0.652,
+      "grid_order_match": 0.651,
+      "grid_places_off": 3.53
     }
   },
   "backtest_average": {
-    "podium_hits": 2.054,
-    "grid_podium_hits": 1.978,
-    "old_model_podium_hits": 1.986,
-    "winner_right": 0.571,
-    "grid_winner_right": 0.58,
-    "order_match": 0.672,
-    "grid_order_match": 0.627,
-    "places_off": 3.306,
-    "grid_places_off": 3.5
+    "podium_hits": 2.056,
+    "grid_podium_hits": 1.97,
+    "old_model_podium_hits": 1.978,
+    "winner_right": 0.565,
+    "grid_winner_right": 0.574,
+    "order_match": 0.673,
+    "grid_order_match": 0.629,
+    "places_off": 3.302,
+    "grid_places_off": 3.492
   },
   "challengers": {
     "top10": {
       "label": "Learns from the first 10 finishers",
-      "podium_hits": 2.054,
-      "places_off": 3.306,
-      "order_match": 0.672,
-      "winner_right": 0.571
+      "podium_hits": 2.056,
+      "places_off": 3.302,
+      "order_match": 0.673,
+      "winner_right": 0.565
     },
     "top5": {
       "label": "Learns from the first 5 finishers",
       "podium_hits": 2.012,
-      "places_off": 3.358,
-      "order_match": 0.664,
-      "winner_right": 0.571
+      "places_off": 3.35,
+      "order_match": 0.665,
+      "winner_right": 0.565
     },
     "top15-smooth": {
       "label": "First 15 finishers, stronger smoothing",
-      "podium_hits": 1.994,
-      "places_off": 3.318,
-      "order_match": 0.671,
-      "winner_right": 0.58
+      "podium_hits": 1.996,
+      "places_off": 3.316,
+      "order_match": 0.672,
+      "winner_right": 0.574
     },
     "short-term": {
       "label": "Only this weekend and recent form (no career stats)",
-      "podium_hits": 2.02,
-      "places_off": 3.348,
-      "order_match": 0.666,
-      "winner_right": 0.571
+      "podium_hits": 2.022,
+      "places_off": 3.344,
+      "order_match": 0.667,
+      "winner_right": 0.565
     }
   },
   "decision": "No challenger was clearly better, so the champion stays (retrained on the newest races)."

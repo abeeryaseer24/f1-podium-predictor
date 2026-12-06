@@ -1765,3 +1765,24 @@ season,round,race_name,wet,driver,code,team_id,driver_number,pace,pct_off,clean_
 2026,22,Qatar Grand Prix,False,bottas,BOT,cadillac,77,90.83066666666667,5.722,46
 2026,22,Qatar Grand Prix,False,piastri,PIA,mclaren,81,86.91,1.159,52
 2026,22,Qatar Grand Prix,False,bearman,BEA,haas,87,88.15825000000001,2.612,49
+2026,23,Abu Dhabi Grand Prix,False,norris,NOR,mclaren,1,88.42084615384614,0.598,51
+2026,23,Abu Dhabi Grand Prix,False,max_verstappen,VER,red_bull,3,87.89483333333332,0.0,49
+2026,23,Abu Dhabi Grand Prix,False,bortoleto,BOR,audi,5,90.16814285714285,2.586,29
+2026,23,Abu Dhabi Grand Prix,False,hadjar,HAD,red_bull,6,88.33125000000001,0.497,50
+2026,23,Abu Dhabi Grand Prix,False,gasly,GAS,alpine,10,90.23853846153847,2.666,52
+2026,23,Abu Dhabi Grand Prix,False,perez,PER,cadillac,11,90.45441666666666,2.912,49
+2026,23,Abu Dhabi Grand Prix,False,antonelli,ANT,mercedes,12,88.36191666666666,0.531,49
+2026,23,Abu Dhabi Grand Prix,False,alonso,ALO,aston_martin,14,89.79341666666666,2.16,50
+2026,23,Abu Dhabi Grand Prix,False,leclerc,LEC,ferrari,16,88.23884615384615,0.391,51
+2026,23,Abu Dhabi Grand Prix,False,stroll,STR,aston_martin,18,89.99016666666667,2.384,49
+2026,23,Abu Dhabi Grand Prix,False,albon,ALB,williams,23,89.1555,1.434,49
+2026,23,Abu Dhabi Grand Prix,False,hulkenberg,HUL,audi,27,89.1156153846154,1.389,51
+2026,23,Abu Dhabi Grand Prix,False,lawson,LAW,rb,30,90.11230769230768,2.523,52
+2026,23,Abu Dhabi Grand Prix,False,colapinto,COL,alpine,43,88.94374999999998,1.193,50
+2026,23,Abu Dhabi Grand Prix,False,hamilton,HAM,ferrari,44,88.04525,0.171,50
+2026,23,Abu Dhabi Grand Prix,False,rafael_camara,CAM,haas,51,89.04841666666668,1.312,46
+2026,23,Abu Dhabi Grand Prix,False,sainz,SAI,williams,55,89.72308333333332,2.08,49
+2026,23,Abu Dhabi Grand Prix,False,russell,RUS,mercedes,63,88.2925,0.452,49
+2026,23,Abu Dhabi Grand Prix,False,bottas,BOT,cadillac,77,92.52740000000001,5.271,20
+2026,23,Abu Dhabi Grand Prix,False,piastri,PIA,mclaren,81,88.32900000000001,0.494,51
+2026,23,Abu Dhabi Grand Prix,False,bearman,BEA,haas,87,89.12069230769231,1.395,52

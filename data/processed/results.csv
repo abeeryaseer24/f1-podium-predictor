@@ -4803,3 +4803,25 @@ season,round,race_name,circuit,date,driver,constructor,grid,finish_position,stat
 2026,22,Qatar Grand Prix,losail,2026-11-29,alonso,aston_martin,19,20,Retired,0.0,19.0
 2026,22,Qatar Grand Prix,losail,2026-11-29,stroll,aston_martin,20,21,Retired,0.0,20.0
 2026,22,Qatar Grand Prix,losail,2026-11-29,arvid_lindblad,rb,8,22,Retired,0.0,8.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,max_verstappen,red_bull,4,1,Finished,25.0,4.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,piastri,mclaren,5,2,Finished,18.0,5.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,antonelli,mercedes,2,3,Finished,15.0,2.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,norris,mclaren,7,4,Finished,12.0,7.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,russell,mercedes,3,5,Finished,10.0,3.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,hamilton,ferrari,6,6,Finished,8.0,6.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,leclerc,ferrari,8,7,Finished,6.0,8.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,hadjar,red_bull,1,8,Finished,4.0,1.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,gasly,alpine,11,9,Finished,2.0,11.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,bearman,haas,14,10,Finished,1.0,14.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,colapinto,alpine,13,11,Finished,0.0,13.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,hulkenberg,audi,12,12,Finished,0.0,12.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,lawson,rb,10,13,Finished,0.0,10.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,sainz,williams,15,14,Lapped,0.0,15.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,rafael_camara,haas,18,15,Lapped,0.0,18.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,alonso,aston_martin,19,16,Lapped,0.0,19.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,albon,williams,17,17,Lapped,0.0,17.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,stroll,aston_martin,20,18,Lapped,0.0,20.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,perez,cadillac,22,19,Lapped,0.0,22.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,bortoleto,audi,16,20,Retired,0.0,16.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,bottas,cadillac,21,21,Retired,0.0,21.0
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,arvid_lindblad,rb,9,22,Retired,0.0,9.0

@@ -912,13 +912,13 @@ season,position,constructor,constructor_name,nationality,points,wins
 2025,8.0,haas,Haas F1 Team,American,79.0,0
 2025,9.0,sauber,Sauber,Swiss,70.0,0
 2025,10.0,alpine,Alpine F1 Team,French,22.0,0
-2026,1.0,mercedes,Mercedes,German,709.0,13
-2026,2.0,ferrari,Ferrari,Italian,531.0,2
-2026,3.0,red_bull,Red Bull,Austrian,456.0,4
-2026,4.0,mclaren,McLaren,British,456.0,3
+2026,1.0,mercedes,Mercedes,German,734.0,13
+2026,2.0,ferrari,Ferrari,Italian,545.0,2
+2026,3.0,mclaren,McLaren,British,486.0,3
+2026,4.0,red_bull,Red Bull,Austrian,485.0,5
 2026,5.0,rb,RB F1 Team,Italian,116.0,0
-2026,6.0,alpine,Alpine F1 Team,French,87.0,0
-2026,7.0,haas,Haas F1 Team,American,31.0,0
+2026,6.0,alpine,Alpine F1 Team,French,89.0,0
+2026,7.0,haas,Haas F1 Team,American,32.0,0
 2026,8.0,audi,Audi,German,29.0,0
 2026,9.0,williams,Williams,British,16.0,0
 2026,10.0,aston_martin,Aston Martin,British,7.0,0

@@ -26356,3 +26356,25 @@ season,round,race_name,circuit,date,driver,driver_name,nationality,constructor,c
 2026,22,Qatar Grand Prix,losail,2026-11-29,alonso,Fernando Alonso,Spanish,aston_martin,Aston Martin,19,20,R,34,Retired,0.0,19
 2026,22,Qatar Grand Prix,losail,2026-11-29,stroll,Lance Stroll,Canadian,aston_martin,Aston Martin,20,21,R,25,Retired,0.0,20
 2026,22,Qatar Grand Prix,losail,2026-11-29,arvid_lindblad,Arvid Lindblad,British,rb,RB F1 Team,8,22,R,12,Retired,0.0,21
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,max_verstappen,Max Verstappen,Dutch,red_bull,Red Bull,4,1,1,58,Finished,25.0,1
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,piastri,Oscar Piastri,Australian,mclaren,McLaren,5,2,2,58,Finished,18.0,6
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,antonelli,Andrea Kimi Antonelli,Italian,mercedes,Mercedes,2,3,3,58,Finished,15.0,8
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,norris,Lando Norris,British,mclaren,McLaren,7,4,4,58,Finished,12.0,4
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,russell,George Russell,British,mercedes,Mercedes,3,5,5,58,Finished,10.0,3
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,hamilton,Lewis Hamilton,British,ferrari,Ferrari,6,6,6,58,Finished,8.0,2
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,leclerc,Charles Leclerc,Monegasque,ferrari,Ferrari,8,7,7,58,Finished,6.0,5
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,hadjar,Isack Hadjar,French,red_bull,Red Bull,1,8,8,58,Finished,4.0,7
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,gasly,Pierre Gasly,French,alpine,Alpine F1 Team,11,9,9,58,Finished,2.0,19
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,bearman,Oliver Bearman,British,haas,Haas F1 Team,14,10,10,58,Finished,1.0,13
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,colapinto,Franco Colapinto,Argentine,alpine,Alpine F1 Team,13,11,11,58,Finished,0.0,10
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,hulkenberg,Nico Hülkenberg,German,audi,Audi,12,12,12,58,Finished,0.0,12
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,lawson,Liam Lawson,New Zealander,rb,RB F1 Team,10,13,13,58,Finished,0.0,17
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,sainz,Carlos Sainz,Spanish,williams,Williams,15,14,14,57,Lapped,0.0,15
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,rafael_camara,Rafael Camara,Brazilian,haas,Haas F1 Team,18,15,15,57,Lapped,0.0,11
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,alonso,Fernando Alonso,Spanish,aston_martin,Aston Martin,19,16,16,57,Lapped,0.0,14
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,albon,Alexander Albon,Thai,williams,Williams,17,17,17,57,Lapped,0.0,9
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,stroll,Lance Stroll,Canadian,aston_martin,Aston Martin,20,18,18,57,Lapped,0.0,16
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,perez,Sergio Pérez,Mexican,cadillac,Cadillac F1 Team,22,19,19,56,Lapped,0.0,20
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,bortoleto,Gabriel Bortoleto,Brazilian,audi,Audi,16,20,R,36,Retired,0.0,18
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,bottas,Valtteri Bottas,Finnish,cadillac,Cadillac F1 Team,21,21,R,23,Retired,0.0,21
+2026,23,Abu Dhabi Grand Prix,yas_marina,2026-12-06,arvid_lindblad,Arvid Lindblad,British,rb,RB F1 Team,9,22,R,0,Retired,0.0,0
