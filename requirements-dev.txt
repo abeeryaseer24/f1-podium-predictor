@@ -6,3 +6,4 @@ jupyter
 ipykernel
 pyarrow==26.0.0
 lxml
+pytest
