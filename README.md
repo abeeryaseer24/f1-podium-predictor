@@ -72,14 +72,16 @@ Each season below was predicted by a model trained **only on the seasons before 
 
 | Season | Races | Podium drivers right per race: model | grid | old model | Winners called: model | grid | Places off (whole order): model | grid |
 |---|---|---|---|---|---|---|---|---|
-| 2026 (so far) | 21 | **1.86** | 1.81 | 1.81 | **76%** | 71% | **3.46** | 3.64 |
+| 2026 | 23 | **1.87** | 1.78 | 1.78 | **70%** | 65% | **3.38** | 3.53 |
 | 2025 | 24 | **2.42** | 2.25 | 2.29 | 58% | **67%** | **3.24** | 3.34 |
 | 2024 | 24 | **2.08** | 2.00 | 1.96 | **50%** | 46% | **2.78** | 2.90 |
 | 2023 | 22 | 1.73 | **1.91** | 1.91 | 64% | 64% | **3.46** | 3.75 |
 | 2022 | 22 | **2.18** | 1.91 | 1.95 | 41% | **45%** | **3.65** | 3.94 |
-| **All** | 113 | **2.06** | 1.98 | 1.99 | 58% | 58% | **3.31** | 3.50 |
+| **All** | 115 | **2.06** | 1.97 | 1.98 | 57% | 57% | **3.29** | 3.48 |
 
-**Honest reading:** the model beats the grid on podium picks in four of five seasons and is better or level on the whole order every season, but the edge is small, and in 2023 the grid was better. Qualifying already tells you most of what matters on Sunday. From São Paulo 2026 onwards, the Scoreboard tracks predictions locked in before each race, which is the most honest test of all.
+**How big is the edge?** With 115 races, a small gap can be luck, so the gaps are also checked with a bootstrap (the races are resampled 10,000 times). The model's lead over the grid is clear for the whole finishing order (Spearman correlation +0.043, 95% interval +0.023 to +0.065) and for the quality of the podium chances (log loss 0.222 against 0.239). It is not clear for podium drivers right per race (+0.09, interval -0.01 to +0.18) or for calling the winner (-0.9 points, interval -4.3 to +2.6). In other words, the grid is already a strong guess for who stands on the podium, and the model's gain is mostly in ordering the rest of the field and in putting sensible odds on it. In 2023 the grid was better.
+
+The chances are also a little overconfident at the very top: drivers given about 94% for a podium got one 82% of the time. The full tables, including calibration, are in [docs/results.md](docs/results.md) (rebuilt with `python src/results_table.py`), and the model's inputs, limits and intended use are in [docs/model_card.md](docs/model_card.md). From São Paulo 2026 onwards, the Scoreboard tracks predictions locked in before each race, which is the most honest test of all.
 
 ![Podium rate by grid position](reports/figures/podium_by_grid.png)
 
@@ -132,6 +134,8 @@ python src/data_loader.py && python src/features.py && python src/train.py
 python src/pipeline.py                     # what GitHub Actions runs every 3 hours
 python src/lapsim.py --all                 # calibrate the lap simulator on every prepared race
 python src/checks.py                       # all safety checks
+pip install pytest && pytest               # unit tests and data checks
+python src/results_table.py                # rebuild docs/results.md from the saved backtests
 ```
 
 Beat the AI works without a database (picks are saved locally). To use Supabase, add `.streamlit/secrets.toml`:
