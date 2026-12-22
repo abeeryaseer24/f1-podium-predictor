@@ -1,0 +1,5 @@
+[{"id": "smoke", "workers": 3, "cases": [
+  {"alpha": 1, "height": 0.224, "steps": 1500, "level": "coarse"},
+  {"alpha": 1, "height": 0.224, "steps": 1500, "level": "coarse", "model": "SpalartAllmaras"},
+  {"alpha": 1, "height": 0.224, "steps": 3000, "level": "medium"}]},
+ {"id": "smoke3d", "workers": 1, "cases": [{"alpha": 1, "height": 0.224, "steps": 60, "level": "coarse", "three_d": true}]}]

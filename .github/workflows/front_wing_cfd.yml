@@ -1,0 +1,70 @@
+name: Front wing CFD
+
+# Runs the OpenFOAM cases listed in cfd/front_wing/jobs.json and saves the numbers to this branch.
+on:
+  push:
+    branches: [front-wing-cfd]
+    paths: [cfd/front_wing/jobs.json]
+
+permissions:
+  contents: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      ids: ${{ steps.ids.outputs.ids }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: ids
+        run: echo "ids=$(jq -c 'map(.id)' cfd/front_wing/jobs.json)" >> "$GITHUB_OUTPUT"
+
+  solve:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        id: ${{ fromJson(needs.plan.outputs.ids) }}
+    defaults:
+      run:
+        working-directory: cfd/front_wing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install the mesher
+        run: |
+          sudo apt-get update -q && sudo apt-get install -y -q libglu1-mesa libxft2 libxcursor1 libxinerama1 libxrender1
+          pip install -q gmsh numpy scipy matplotlib
+          docker pull -q opencfd/openfoam-default:2412
+      - name: Run the cases
+        run: rm -rf results && python batch.py "${{ matrix.id }}"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: results-${{ matrix.id }}
+          path: cfd/front_wing/results
+
+  save:
+    needs: solve
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: front-wing-cfd
+      - uses: actions/download-artifact@v4
+        with:
+          path: cfd/front_wing/results
+          pattern: results-*
+          merge-multiple: true
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add cfd/front_wing/results
+          git commit -m "Front wing CFD results" || exit 0
+          git pull --rebase
+          git push
