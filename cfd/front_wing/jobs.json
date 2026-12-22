@@ -1,160 +1,6 @@
 [
  {
-  "id": "grid2d",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "level": "finest",
-    "steps": 9000
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "finest",
-    "steps": 9000
-   },
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "level": "fine",
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "fine",
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "level": "coarse",
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.067",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.067,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.09",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.134",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.134,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.179",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.179,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.224",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.313",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.313,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.448",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.448,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_coarse_0.671",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.671,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 1000,
-    "gentle": 200
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.067",
+  "id": "calm_long",
   "workers": 1,
   "cases": [
    {
@@ -162,106 +8,26 @@
     "height": 0.067,
     "level": "medium",
     "three_d": true,
-    "steps": 1500,
-    "gentle": 300
+    "calm": true,
+    "tag": "long",
+    "steps": 2600,
+    "gentle": 600
    }
   ]
  },
  {
-  "id": "3d_medium_0.09",
+  "id": "calm_direct",
   "workers": 1,
   "cases": [
    {
     "alpha": 1,
-    "height": 0.09,
+    "height": 0.067,
     "level": "medium",
     "three_d": true,
-    "steps": 1500,
-    "gentle": 300
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.134",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.134,
-    "level": "medium",
-    "three_d": true,
-    "steps": 1500,
-    "gentle": 300
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.179",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.179,
-    "level": "medium",
-    "three_d": true,
-    "steps": 1500,
-    "gentle": 300
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.224",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "medium",
-    "three_d": true,
-    "steps": 1500,
-    "gentle": 300
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.313",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.313,
-    "level": "medium",
-    "three_d": true,
-    "steps": 1500,
-    "gentle": 300
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.448",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.448,
-    "level": "medium",
-    "three_d": true,
-    "steps": 1500,
-    "gentle": 300
-   }
-  ]
- },
- {
-  "id": "3d_medium_0.671",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.671,
-    "level": "medium",
-    "three_d": true,
-    "steps": 1500,
-    "gentle": 300
+    "calm": true,
+    "tag": "direct",
+    "steps": 2400,
+    "gentle": 0
    }
   ]
  }

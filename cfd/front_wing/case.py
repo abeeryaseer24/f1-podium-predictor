@@ -113,6 +113,12 @@ potentialFlow { nNonOrthogonalCorrectors 5; }
 relaxationFactors { equations { U 0.8; k 0.7; omega 0.7; nuTilda 0.7; } fields { p 0.9; } }
 """)
     solution = root / "system/fvSolution"
+    if c.get("calm"):       # smaller steps in the accurate stage too, for the lowest ride heights
+        text = solution.read_text()
+        for old, new in (("U 0.8; k 0.7; omega 0.7; nuTilda 0.7;", "U 0.6; k 0.5; omega 0.5; nuTilda 0.5;"), ("p 0.9;", "p 0.5;")):
+            assert old in text
+            text = text.replace(old, new)
+        solution.write_text(text)
     solution.write_text(solution.read_text().replace("PRESSURE", {
         "gamg": "solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05;",
         "dic": "solver GAMG; smoother DICGaussSeidel; tolerance 1e-9; relTol 0.01; maxIter 60;",
@@ -144,7 +150,7 @@ baffles { plate { type faceZone; zoneName plate; patchPairs { type wall; name pl
         # The first steps use first-order schemes and heavy damping, so the start does not blow up
         commands += ["restore0", "gentle", *(["decomposePar"] if three_d else []), solve + " | tee log.start", "accurate", solve]
     else:
-        commands += ["restore0", "potentialFoam", "simpleFoam"]
+        commands += ["restore0", "potentialFoam", *(["decomposePar"] if three_d else []), solve]
     lines = ["#!/bin/bash", ". /usr/lib/openfoam/openfoam2412/etc/bashrc", "set -e", "cd /case", "cp -r 0 0.keep"]
     swaps = {
         "restore0": "rm -rf 0 && cp -r 0.keep 0",
@@ -152,8 +158,8 @@ baffles { plate { type faceZone; zoneName plate; patchPairs { type wall; name pl
             "cp -r system system.keep",
             f"sed -i 's/endTime {steps};/endTime {gentle};/; s/writeInterval {steps};/writeInterval {gentle};/' system/controlDict",
             "sed -i 's/linearUpwind grad(U)/upwind/; s/limitedLinear 1/upwind/g' system/fvSchemes",
-            "sed -i 's/consistent yes/consistent no/; s/U 0.8; k 0.7; omega 0.7; nuTilda 0.7;/U 0.5; k 0.4; omega 0.4; nuTilda 0.4;/; "
-            "s/p 0.9;/p 0.25;/' system/fvSolution"]),
+            "sed -i 's/consistent yes/consistent no/; s/U 0[.][0-9]*; k 0[.][0-9]*; omega 0[.][0-9]*; nuTilda 0[.][0-9]*;/U 0.5; k 0.4; omega 0.4; nuTilda 0.4;/; "
+            "s/p 0[.][0-9]*;/p 0.25;/' system/fvSolution"]),
         "accurate": "rm -rf system && mv system.keep system",
     }
     for n, cmd in enumerate(commands):
