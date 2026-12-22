@@ -1,8 +1,0 @@
-Traceback (most recent call last):
-  File "/home/runner/work/f1-podium-predictor/f1-podium-predictor/cfd/front_wing/case.py", line 249, in run
-    mesh.build(c["alpha"], c["height"], c.get("level", "medium"), root / "wing.msh", c.get("three_d", False),
-  File "/home/runner/work/f1-podium-predictor/f1-podium-predictor/cfd/front_wing/mesh.py", line 158, in build
-    gmsh.model.mesh.generate(3)
-  File "/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/site-packages/gmsh.py", line 2231, in generate
-    raise Exception(logger.getLastError())
-Exception: Surface 2: 2 intersections in the 1D mesh (curves 444444 444444), not subdivided

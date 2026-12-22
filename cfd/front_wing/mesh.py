@@ -51,7 +51,7 @@ def smooth(points, n):
     return curve(np.interp(np.linspace(0, count[-1], int(count[-1] * n) + 1), count, fine))
 
 
-def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None, inner_layer=True):
+def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None, inner_layer=True, ground_y=1e-4):
     k = LEVELS[level]
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
@@ -125,7 +125,7 @@ def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None, inn
     layer(body + [base], wall_y * k, ratio, min(0.02, 0.36 * gap), fan=[pts[0], pts[-1]], skip=inside)
     if three_d and inner_layer:       # beyond the tip the section is open air: grow the thin cells inwards there too
         layer(body + [base], wall_y * k, 1.5, 0.0028, skip=air)
-    layer(ground, 1.0e-4 * k, ratio, min(0.02, 0.30 * gap), ends=[g[0], g[-1]])
+    layer(ground, ground_y * k, ratio, min(0.02, 0.30 * gap), ends=[g[0], g[-1]])
     gmsh.option.setNumber("Mesh.Algorithm", 6)
 
     if three_d:

@@ -1,6 +1,6 @@
 [
  {
-  "id": "t_inner",
+  "id": "t_base",
   "workers": 1,
   "cases": [
    {
@@ -8,13 +8,13 @@
     "height": 0.224,
     "level": "coarse",
     "three_d": true,
-    "steps": 900,
-    "tag": "inner"
+    "steps": 700,
+    "tag": "base"
    }
   ]
  },
  {
-  "id": "t_innernoplate",
+  "id": "t_nogentle",
   "workers": 1,
   "cases": [
    {
@@ -22,14 +22,14 @@
     "height": 0.224,
     "level": "coarse",
     "three_d": true,
-    "steps": 900,
-    "tag": "innernoplate",
-    "plate": false
+    "steps": 700,
+    "tag": "nogentle",
+    "gentle": 0
    }
   ]
  },
  {
-  "id": "t_plain",
+  "id": "t_ground",
   "workers": 1,
   "cases": [
    {
@@ -37,15 +37,14 @@
     "height": 0.224,
     "level": "coarse",
     "three_d": true,
-    "steps": 900,
-    "tag": "plain",
-    "inner_layer": false,
-    "plate": false
+    "steps": 700,
+    "tag": "ground",
+    "ground_y": 0.001
    }
   ]
  },
  {
-  "id": "t_thick",
+  "id": "t_dic",
   "workers": 1,
   "cases": [
    {
@@ -53,29 +52,79 @@
     "height": 0.224,
     "level": "coarse",
     "three_d": true,
-    "steps": 900,
-    "tag": "thick",
-    "wall_y": 0.0002
+    "steps": 700,
+    "tag": "dic",
+    "p_solver": "dic"
+   }
+  ]
+ },
+ {
+  "id": "t_pcg",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 700,
+    "tag": "pcg",
+    "p_solver": "pcg"
+   }
+  ]
+ },
+ {
+  "id": "t_both",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 700,
+    "tag": "both",
+    "ground_y": 0.001,
+    "p_solver": "dic"
    }
   ]
  },
  {
   "id": "finest",
-  "workers": 2,
+  "workers": 4,
   "cases": [
    {
     "alpha": 1,
-    "height": 0.09,
+    "height": 0.224,
     "steps": 9000,
     "level": "finest",
-    "gentle": 600
+    "tag": "ground",
+    "ground_y": 0.001
    },
    {
     "alpha": 1,
     "height": 0.224,
     "steps": 9000,
     "level": "finest",
-    "gentle": 600
+    "tag": "dic",
+    "p_solver": "dic"
+   },
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "steps": 9000,
+    "level": "finest",
+    "tag": "both",
+    "ground_y": 0.001,
+    "p_solver": "dic"
+   },
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "steps": 9000,
+    "level": "finest",
+    "tag": "pcg",
+    "p_solver": "pcg"
    }
   ]
  }

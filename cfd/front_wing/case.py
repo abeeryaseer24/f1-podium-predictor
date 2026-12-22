@@ -79,6 +79,8 @@ functions
     rho rhoInf; rhoInf 1; liftDir (0 -1 0); dragDir (1 0 0); pitchAxis (0 0 1); CofR (0.25 0 0);
     magUInf 1; lRef 1; Aref {area}; log false; }}
   wingOnly {{ $coeffs; patches (wing); }}
+  extremes {{ type fieldMinMax; libs (fieldFunctionObjects); fields (U p k); location true; mode magnitude; log false;
+    writeControl timeStep; writeInterval 1; }}
   yPlus {{ type yPlus; libs (fieldFunctionObjects); writeControl onEnd; }}
   wallShearStress {{ type wallShearStress; libs (fieldFunctionObjects); patches (wing); writeControl onEnd; }}
   skin {{ type surfaces; libs (sampling); writeControl onEnd; surfaceFormat raw; interpolationScheme cell;
@@ -102,7 +104,7 @@ wallDist { method meshWave; }
     write(root / "system/fvSolution", """
 solvers
 {
-  p { solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05; }
+  p { PRESSURE }
   Phi { $p; }
   "(U|k|omega|nuTilda)" { solver smoothSolver; smoother symGaussSeidel; tolerance 1e-10; relTol 0.1; nSweeps 2; }
 }
@@ -110,6 +112,11 @@ SIMPLE { nNonOrthogonalCorrectors 0; consistent yes; }
 potentialFlow { nNonOrthogonalCorrectors 5; }
 relaxationFactors { equations { U 0.8; k 0.7; omega 0.7; nuTilda 0.7; } fields { p 0.9; } }
 """)
+    solution = root / "system/fvSolution"
+    solution.write_text(solution.read_text().replace("PRESSURE", {
+        "gamg": "solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05;",
+        "dic": "solver GAMG; smoother DICGaussSeidel; tolerance 1e-9; relTol 0.01; maxIter 60;",
+        "pcg": "solver PCG; preconditioner FDIC; tolerance 1e-9; relTol 0.02; maxIter 600;"}[c.get("p_solver", "gamg")]))
     write(root / "system/decomposeParDict", "numberOfSubdomains 4;\nmethod scotch;\n")
     kinds = {"back": "symmetryPlane" if three_d else "empty", "front": "patch" if three_d else "empty",
              "wing": "wall", "ground": "wall", **({"tip": "wall"} if three_d else {})}
@@ -247,7 +254,7 @@ def run(c, results="results"):
     root.mkdir(parents=True, exist_ok=True)
     try:
         mesh.build(c["alpha"], c["height"], c.get("level", "medium"), root / "wing.msh", c.get("three_d", False),
-                   wall_y=c.get("wall_y", 4e-5), inner_layer=c.get("inner_layer", True))
+                   wall_y=c.get("wall_y", 4e-5), inner_layer=c.get("inner_layer", True), ground_y=c.get("ground_y", 1e-4))
         setup(root, c)
         done = subprocess.run(["docker", "run", "--rm", "--entrypoint", "/bin/bash", "-v", f"{root.resolve()}:/case",
                                IMAGE, "/case/run.sh"], capture_output=True, text=True)
@@ -256,7 +263,12 @@ def run(c, results="results"):
             lines = last.read_text().splitlines() if last else []
             check = (root / "log.checkMesh").read_text()[-1500:] if (root / "log.checkMesh").exists() else ""
             solved = [x for x in lines if "Solving for" in x or x.startswith(("Time =", "bounding", "--> FOAM"))]
-            raise RuntimeError("\n".join([done.stderr[-500:], check, str(last), *lines[-12:], *solved[:25], "...", *solved[-45:]]))
+            spots = []
+            for f in sorted((root / "postProcessing/extremes").rglob("*.dat")):
+                rows = [x for x in f.read_text().splitlines() if x[:1] != "#"]
+                spots += [str(f), f.read_text().splitlines()[1]] + rows[:9] + rows[9::30] + rows[-24:]
+            lines += spots
+            raise RuntimeError("\n".join([*spots, "", done.stderr[-500:], check, str(last), *lines[-12:], *solved[:25], "...", *solved[-45:]]))
         out = read(root, c)
         for extra in ("flow", "surface"):
             if (root / f"{extra}.npz").exists():
