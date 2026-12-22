@@ -166,6 +166,13 @@ at pit stops to fine-tune understeer and oversteer.
 ground-effect device: closer to the track means more downforce, until it stalls. Its height changes
 with pitch under braking, so its downforce shifts during the lap.
 
+**Why it peaks.** The gap under the wing works like a Venturi: air squeezed between the wing and the road
+speeds up, its pressure drops, and the wing is pulled down harder. But the air then has to slow down again
+towards the trailing edge, against rising pressure. The lower the wing, the steeper that climb, until the
+slow air next to the surface gives up and lets go (*separation*, 4.2). In our OpenFOAM study of a 1998
+Tyrrell wing at 1°, the flow stays attached all the way at 87 mm, but lets go at 78 % of the chord at 37 mm
+and 63 % at 19 mm. Downforce peaks at about 37 mm, then falls. More wing angle moves that point forward too.
+
 **Rules since 2022** simplified the wing (fewer elements, a nose connection and endplates designed to
 send air *inwards*, not out around the car) to make the wake less disruptive for following cars.
 
@@ -191,7 +198,10 @@ reason following cars understeer (4.10).
         ("Why does a following car often understeer?", ["The front wing loses the most in dirty air", "Rules",
                                                          "Tyres", "Brakes"], 0, "It meets the wake first.")],
        widget=W.wing_polar, blurb="The same lift and drag trade-off applies to every front-wing element.",
-       data=[("Dirty Air Lab", "How much downforce a following car loses.")], terms=["downforce"]),
+       data=[("Front Wing Study", "Set the angle and height of a real front wing and see where the air lets go."),
+             ("Dirty Air Lab", "How much downforce a following car loses.")], terms=["downforce"],
+       sources=SOURCES + ["Zerihan, J. (2001). An investigation into the aerodynamics of wings in ground effect. "
+                          "PhD thesis, University of Southampton, eprints.soton.ac.uk/426058"]),
 
     ch("4.5", "Rear wing, beam wing and DRS", "Rear downforce, the drag it costs, and the flap that opened on straights.",
        """
@@ -534,6 +544,21 @@ with pressure taps, flow-visualisation paint and rakes of sensors to check their
 models, or uses more expensive scale-resolving methods (DES/LES) for wakes. The choice is a trade
 between accuracy and how many design variations a team can test within its allocation.
 
+**How to question a CFD result.** Four checks, with the numbers from our Front Wing Study:
+
+1. *Has it settled?* Run until the forces stop moving. Stalled cases never do: they wobble, so their
+   average is worth less.
+2. *Does the mesh matter?* Solve again with smaller cells. Doubling the cell count lowered our downforce by
+   1.5 % at 63 mm and 2.7 % at 25 mm, so that much of the answer still belongs to the mesh.
+3. *Does the turbulence model matter?* Two respectable models, k-ω SST and Spalart-Allmaras, differ by up to
+   12 % close to the ground. Neither is "the" answer.
+4. *Does it match a measurement?* The simulated section makes 6 to 13 % more downforce than the tunnel
+   measured at the wing's centre. Part of that is expected: a 2D section has no wing tips, and tips leak
+   pressure and cost downforce.
+
+The **trend** (a peak at about 37 mm, the same height as in the tunnel) is more trustworthy than any single
+number, which is how teams use CFD too: to compare two designs, not to predict one exactly.
+
 **The cost cap connection.** With spending capped (Module 14), teams also choose whether to spend on
 tunnel upgrades, CFD hardware, or manufacturing parts. Aero testing restrictions and the cap together
 shape the whole development race.
@@ -547,6 +572,8 @@ shape the whole development race.
          "Checking the tools against the track."),
         ("Why might an upgrade fail on track?", ["Poor correlation between tools and reality", "Paint colour", "Rules", "Weather only"], 0,
          "The tunnel or CFD didn't match the car.")],
+       data=[("Front Wing Study", "OpenFOAM against real wind tunnel data, with the error at every height."),
+             ("Wind Tunnel", "A live airflow simulation in your browser.")],
        sources=SOURCES + ["FIA Formula 1 Sporting Regulations, Appendix on Aerodynamic Testing Restrictions, fia.com"]),
 
     ch("4.14", "2026 active aero", "Wings that move: a low-drag straight mode and a high-downforce corner mode.",
