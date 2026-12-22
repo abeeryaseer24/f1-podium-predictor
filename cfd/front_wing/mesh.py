@@ -51,7 +51,7 @@ def smooth(points, n):
     return curve(np.interp(np.linspace(0, count[-1], int(count[-1] * n) + 1), count, fine))
 
 
-def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None):
+def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None, inner_layer=True):
     k = LEVELS[level]
     gmsh.initialize()
     gmsh.option.setNumber("General.Terminal", 0)
@@ -79,6 +79,7 @@ def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None):
     outlet, roof, inlet = geo.addLine(g[-1], t1), geo.addLine(t1, t0), geo.addLine(t0, g[0])
     loop = geo.addCurveLoop(body + [base])
     air = geo.addPlaneSurface([geo.addCurveLoop(ground + [outlet, roof, inlet]), loop])
+    inside = geo.addPlaneSurface([loop]) if three_d else None
     geo.synchronize()
 
     field = gmsh.model.mesh.field
@@ -107,7 +108,7 @@ def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None):
 
     # Boundary layers: on the wing, and on the ground, where the air outruns the belt under the wing
     gap = height + min(0.0, place(section(), alpha, height)[:, 1].min() - height)
-    def layer(curves, first, ratio, thick, fan=None, ends=None):
+    def layer(curves, first, ratio, thick, fan=None, ends=None, skip=None):
         f = field.add("BoundaryLayer")
         field.setNumbers(f, "CurvesList", curves)
         for name, value in (("Size", first), ("Ratio", ratio), ("Quads", 1), ("Thickness", thick)):
@@ -115,55 +116,53 @@ def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None):
         if fan:
             field.setNumbers(f, "FanPointsList", fan)
             field.setNumbers(f, "FanPointsSizesList", [max(4, round(7 / k))] * len(fan))
+        if skip:
+            field.setNumbers(f, "ExcludedSurfacesList", [skip])
         if ends:
             field.setNumbers(f, "PointsList", ends)
         field.setAsBoundaryLayer(f)
     ratio = 1 + 0.2 * k ** 0.7
-    layer(body + [base], wall_y * k, ratio, min(0.02, 0.36 * gap), fan=[pts[0], pts[-1]])
+    layer(body + [base], wall_y * k, ratio, min(0.02, 0.36 * gap), fan=[pts[0], pts[-1]], skip=inside)
+    if three_d and inner_layer:       # beyond the tip the section is open air: grow the thin cells inwards there too
+        layer(body + [base], wall_y * k, 1.5, 0.0028, skip=air)
     layer(ground, 1.0e-4 * k, ratio, min(0.02, 0.30 * gap), ends=[g[0], g[-1]])
     gmsh.option.setNumber("Mesh.Algorithm", 6)
 
     if three_d:
-        inside = geo.addPlaneSurface([loop])
-        geo.synchronize()
         zs = span_stations(k if spans is None else spans)
         inner = [z for z in zs if z <= SPAN + 1e-9]
         outer = [z for z in zs if z >= SPAN - 1e-9]
-        def pull(surfaces, stations):
+
+        def pull(surface, stations):
             depth = stations[-1] - stations[0]
-            return geo.extrude([(2, s) for s in surfaces], 0, 0, depth, [1] * (len(stations) - 1),
+            made = geo.extrude([(2, surface)], 0, 0, depth, [1] * (len(stations) - 1),
                                [(z - stations[0]) / depth for z in stations[1:]], recombine=True)
-        first = pull([air], inner)
-        tip_air = first[0][1]
+            return made[0][1], made[1][1]
+        # Air and wing section are both swept to the tip, then on to the tunnel wall. The part of the
+        # section inside the wing is meshed so the two sides match, but left out of the saved air.
+        air_tip, air_in = pull(air, inner)
+        section_tip, solid = pull(inside, inner)
+        _, air_out = pull(air_tip, outer)
+        _, section_out = pull(section_tip, outer)
         geo.synchronize()
-        # the wing's own cross-section carries on as air beyond the tip
-        tip_loop = [e[1] for e in first[2 + len(ground) + 3:]]
-        raise_edges = tip_loop
-        geo.remove([(2, inside)])
-        tip_curves = []
-        for s in raise_edges:
-            for c in gmsh.model.getBoundary([(2, s)], oriented=False):
-                box_c = gmsh.model.getBoundingBox(*c)
-                if box_c[2] > SPAN - 1e-3:
-                    tip_curves.append(c[1])
-        tip = geo.addPlaneSurface([geo.addCurveLoop(tip_curves, reorient=True)])
-        second = pull([tip_air, tip], outer)
-        geo.synchronize()
-        names = classify(three_d=True, top=top, x0=x0, x1=x1, tip=tip)
-        volumes = [v for _, v in gmsh.model.getEntities(3)]
+        volumes = [air_in, air_out, section_out]
+        names = classify(volumes, top, x0, x1, TUNNEL)
     else:
         ext = geo.extrude([(2, air)], 0, 0, 0.1, [1], recombine=True)
         geo.synchronize()
-        names = classify(three_d=False, top=top, x0=x0, x1=x1)
         volumes = [ext[1][1]]
+        names = classify(volumes, top, x0, x1, 0.1)
     for name, tags in names.items():
         gmsh.model.addPhysicalGroup(2, tags, name=name)
     gmsh.model.addPhysicalGroup(3, volumes, name="air")
     gmsh.model.mesh.generate(3)
     gmsh.option.setNumber("Mesh.MshFileVersion", 2.2)
     gmsh.option.setNumber("Mesh.Binary", 0)
-    kinds = {gmsh.model.mesh.getElementProperties(t)[0]: len(n)
-             for t, n in zip(*gmsh.model.mesh.getElements(3)[:2])}
+    kinds = {}
+    for v in volumes:
+        for t, n in zip(*gmsh.model.mesh.getElements(3, v)[:2]):
+            kind = gmsh.model.mesh.getElementProperties(t)[0]
+            kinds[kind] = kinds.get(kind, 0) + len(n)
     gmsh.write(str(out))
     gmsh.finalize()
     return kinds
@@ -182,19 +181,18 @@ def span_stations(k):
     return np.r_[(SPAN - inner)[::-1], (SPAN + outer)[1:]]
 
 
-def classify(three_d, top, x0, x1, tip=None):
-    """Name every outside face from where it sits."""
-    depth = TUNNEL if three_d else 0.1
+def classify(volumes, top, x0, x1, depth):
+    """Name every outside face of the air from where it sits."""
     names = {}
     for _, s in gmsh.model.getEntities(2):
         up, _ = gmsh.model.getAdjacencies(2, s)
-        if len(up) != 1:
+        if sum(v in volumes for v in up) != 1:
             continue
         a = gmsh.model.getBoundingBox(2, s)
         flat = lambda i, v: abs(a[i] - v) < 1e-4 and abs(a[i + 3] - v) < 1e-4
         name = ("back" if flat(2, 0) else "front" if flat(2, depth) else "inlet" if flat(0, x0)
                 else "outlet" if flat(0, x1) else "ground" if flat(1, 0) else "roof" if flat(1, top)
-                else "tip" if three_d and flat(2, SPAN) else "wing")
+                else "tip" if flat(2, SPAN) else "wing")
         names.setdefault(name, []).append(s)
     return names
 

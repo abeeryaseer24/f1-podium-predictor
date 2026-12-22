@@ -1,470 +1,6 @@
 [
  {
-  "id": "sweep_a-3",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": -3,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": -3,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sweep_a-1",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": -1,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": -1,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sweep_a1",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.045,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": 1,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sweep_a3",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 3,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": 3,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sweep_a5",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 5,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": 5,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sweep_a7",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 7,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": 7,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sweep_a9",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 9,
-    "height": 0.067,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.09,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.112,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.134,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.179,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.224,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.313,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.448,
-    "steps": 5000
-   },
-   {
-    "alpha": 9,
-    "height": 0.671,
-    "steps": 5000
-   }
-  ]
- },
- {
-  "id": "sa",
-  "workers": 4,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.067,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.112,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.134,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.179,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.313,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.448,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   },
-   {
-    "alpha": 1,
-    "height": 0.671,
-    "steps": 5000,
-    "model": "SpalartAllmaras"
-   }
-  ]
- },
- {
-  "id": "grid",
-  "workers": 3,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "steps": 5000,
-    "level": "coarse"
-   },
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "steps": 7000,
-    "level": "fine"
-   },
-   {
-    "alpha": 1,
-    "height": 0.09,
-    "steps": 9000,
-    "level": "finest"
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "steps": 5000,
-    "level": "coarse"
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "steps": 7000,
-    "level": "fine"
-   },
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "steps": 9000,
-    "level": "finest"
-   }
-  ]
- },
- {
-  "id": "smoke3d",
+  "id": "t_inner",
   "workers": 1,
   "cases": [
    {
@@ -472,7 +8,74 @@
     "height": 0.224,
     "level": "coarse",
     "three_d": true,
-    "steps": 900
+    "steps": 900,
+    "tag": "inner"
+   }
+  ]
+ },
+ {
+  "id": "t_innernoplate",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 900,
+    "tag": "innernoplate",
+    "plate": false
+   }
+  ]
+ },
+ {
+  "id": "t_plain",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 900,
+    "tag": "plain",
+    "inner_layer": false,
+    "plate": false
+   }
+  ]
+ },
+ {
+  "id": "t_thick",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 900,
+    "tag": "thick",
+    "wall_y": 0.0002
+   }
+  ]
+ },
+ {
+  "id": "finest",
+  "workers": 2,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.09,
+    "steps": 9000,
+    "level": "finest",
+    "gentle": 600
+   },
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "steps": 9000,
+    "level": "finest",
+    "gentle": 600
    }
   ]
  }

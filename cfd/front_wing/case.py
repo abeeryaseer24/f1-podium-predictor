@@ -36,7 +36,7 @@ def field(path, dims, inside, patches, kind="volScalarField"):
 
 def setup(root, c):
     three_d, model = c.get("three_d", False), c.get("model", "kOmegaSST")
-    walls = ["wing"] + (["tip", "plate"] if three_d else [])
+    walls = ["wing"] + (["tip"] if three_d else []) + (["plate"] if three_d and c.get("plate", True) else [])
     ends = ({"back": "type symmetryPlane;", "front": "type slip;"} if three_d
             else {"back": "type empty;", "front": "type empty;"})
 
@@ -116,9 +116,9 @@ relaxationFactors { equations { U 0.8; k 0.7; omega 0.7; nuTilda 0.7; } fields {
     write(root / "system/changeDictionaryDict", "boundary {\n" + "".join(
         f"  {n} {{ type {t}; {'inGroups (wall);' if t == 'wall' else ''} }}\n" for n, t in kinds.items()) + "}\n")
     solve = "mpirun --allow-run-as-root --oversubscribe -np 4 simpleFoam -parallel"
-    gentle = c.get("gentle", 400)
+    gentle = c.get("gentle", 400 if three_d else 0)
     commands = ["gmshToFoam wing.msh", "changeDictionary -constant -enableFunctionEntries"]
-    if three_d:
+    if "plate" in walls:
         assert c["alpha"] == 1, "the endplate box is only square to the axes at 1 degree"
         xa, xb, ya, yb = mesh.PLATE
         base = mesh.place(np.array([[0.0, 0.0]]), 1.0, c["height"])[0, 1]
@@ -131,9 +131,11 @@ relaxationFactors { equations { U 0.8; k 0.7; omega 0.7; nuTilda 0.7; } fields {
 baffles { plate { type faceZone; zoneName plate; patchPairs { type wall; name plate; } } }\n""")
         commands += ["topoSet", "createBaffles -overwrite"]
     commands += ["renumberMesh -overwrite", "checkMesh"]
-    if three_d:
+    if not three_d:
+        solve = "simpleFoam"
+    if gentle:
         # The first steps use first-order schemes and heavy damping, so the start does not blow up
-        commands += ["restore0", "gentle", "decomposePar", solve + " | tee log.start", "accurate", solve]
+        commands += ["restore0", "gentle", *(["decomposePar"] if three_d else []), solve + " | tee log.start", "accurate", solve]
     else:
         commands += ["restore0", "potentialFoam", "simpleFoam"]
     lines = ["#!/bin/bash", ". /usr/lib/openfoam/openfoam2412/etc/bashrc", "set -e", "cd /case", "cp -r 0 0.keep"]
@@ -232,9 +234,10 @@ def read(root, c):
 
 
 def name(c):
-    return "{}_{}_a{:g}_h{:g}_{}".format("3d" if c.get("three_d") else "2d",
+    return "{}_{}_a{:g}_h{:g}_{}{}".format("3d" if c.get("three_d") else "2d",
                                          "sa" if c.get("model") == "SpalartAllmaras" else "sst",
-                                         c["alpha"], c["height"], c.get("level", "medium"))
+                                         c["alpha"], c["height"], c.get("level", "medium"),
+                                          "_" + c["tag"] if "tag" in c else "")
 
 
 def run(c, results="results"):
@@ -243,7 +246,8 @@ def run(c, results="results"):
     keep.mkdir(exist_ok=True)
     root.mkdir(parents=True, exist_ok=True)
     try:
-        mesh.build(c["alpha"], c["height"], c.get("level", "medium"), root / "wing.msh", c.get("three_d", False))
+        mesh.build(c["alpha"], c["height"], c.get("level", "medium"), root / "wing.msh", c.get("three_d", False),
+                   wall_y=c.get("wall_y", 4e-5), inner_layer=c.get("inner_layer", True))
         setup(root, c)
         done = subprocess.run(["docker", "run", "--rm", "--entrypoint", "/bin/bash", "-v", f"{root.resolve()}:/case",
                                IMAGE, "/case/run.sh"], capture_output=True, text=True)
