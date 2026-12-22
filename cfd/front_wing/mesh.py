@@ -17,7 +17,7 @@ HERE = Path(__file__).parent
 SPAN = 550 / 223.4                 # half span
 TUNNEL = 1050 / 223.4              # half width of the 2.1 m tunnel
 PLATE = (-0.011, 1.108, -0.086, 0.362)   # endplate box at 1 degree: 250 x 100 mm, read off Figure 1a
-LEVELS = {"coarse": 1.5, "medium": 1.0, "fine": 0.67}
+LEVELS = {"coarse": 1.5, "medium": 1.0, "fine": 0.67, "finest": 0.45}
 
 
 def section():

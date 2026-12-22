@@ -115,6 +115,8 @@ relaxationFactors { equations { U 0.8; k 0.7; omega 0.7; nuTilda 0.7; } fields {
              "wing": "wall", "ground": "wall", **({"tip": "wall"} if three_d else {})}
     write(root / "system/changeDictionaryDict", "boundary {\n" + "".join(
         f"  {n} {{ type {t}; {'inGroups (wall);' if t == 'wall' else ''} }}\n" for n, t in kinds.items()) + "}\n")
+    solve = "mpirun --allow-run-as-root --oversubscribe -np 4 simpleFoam -parallel"
+    gentle = c.get("gentle", 400)
     commands = ["gmshToFoam wing.msh", "changeDictionary -constant -enableFunctionEntries"]
     if three_d:
         assert c["alpha"] == 1, "the endplate box is only square to the axes at 1 degree"
@@ -130,14 +132,27 @@ baffles { plate { type faceZone; zoneName plate; patchPairs { type wall; name pl
         commands += ["topoSet", "createBaffles -overwrite"]
     commands += ["renumberMesh -overwrite", "checkMesh"]
     if three_d:
-        commands += ["restore0", "decomposePar", "mpirun --allow-run-as-root --oversubscribe -np 4 potentialFoam -parallel",
-                     "mpirun --allow-run-as-root --oversubscribe -np 4 simpleFoam -parallel"]
+        # The first steps use first-order schemes and heavy damping, so the start does not blow up
+        commands += ["restore0", "gentle", "decomposePar", solve + " | tee log.start", "accurate", solve]
     else:
         commands += ["restore0", "potentialFoam", "simpleFoam"]
     lines = ["#!/bin/bash", ". /usr/lib/openfoam/openfoam2412/etc/bashrc", "set -e", "cd /case", "cp -r 0 0.keep"]
-    for cmd in commands:
-        lines.append("rm -rf 0 && cp -r 0.keep 0" if cmd == "restore0" else
-                     f"{cmd} > log.{cmd.split(' -parallel')[0].split()[-1] if 'mpirun' in cmd else cmd.split()[0]} 2>&1")
+    swaps = {
+        "restore0": "rm -rf 0 && cp -r 0.keep 0",
+        "gentle": "\n".join([
+            "cp -r system system.keep",
+            f"sed -i 's/endTime {steps};/endTime {gentle};/; s/writeInterval {steps};/writeInterval {gentle};/' system/controlDict",
+            "sed -i 's/linearUpwind grad(U)/upwind/; s/limitedLinear 1/upwind/g' system/fvSchemes",
+            "sed -i 's/consistent yes/consistent no/; s/U 0.8; k 0.7; omega 0.7; nuTilda 0.7;/U 0.5; k 0.4; omega 0.4; nuTilda 0.4;/; "
+            "s/p 0.9;/p 0.25;/' system/fvSolution"]),
+        "accurate": "rm -rf system && mv system.keep system",
+    }
+    for n, cmd in enumerate(commands):
+        if cmd in swaps:
+            lines.append(swaps[cmd])
+        else:
+            tool = "simpleFoam" if "simpleFoam" in cmd else cmd.split()[0]
+            lines.append(f"{cmd.split(' | ')[0]} > log.{'start' if 'log.start' in cmd else tool} 2>&1")
     (root / "run.sh").write_text("\n".join(lines) + "\n")
 
 
@@ -148,22 +163,23 @@ def read(root, c):
         names = [line for line in open(path) if line.startswith("# Time")][0][1:].split()
         return {n: np.array([float(r[i]) for r in rows]) for i, n in enumerate(names)}
     post = root / "postProcessing"
-    f = table(next((post / "coeffs").rglob("coefficient.dat")))
+    last = lambda folder: max((post / folder).iterdir(), key=lambda q: float(q.name))   # the final write
+    f = table(last("coeffs") / "coefficient.dat")
     n = max(200, len(f["Cl"]) // 4)
     out = {**c, "cl": f["Cl"][-n:].mean(), "cd": f["Cd"][-n:].mean(), "cl_std": f["Cl"][-n:].std(),
            "cl_drift": f["Cl"][-n // 2:].mean() - f["Cl"][-n:-n // 2].mean(),
            "steps_run": len(f["Cl"]), "history": np.round(f["Cl"][::max(1, len(f["Cl"]) // 200)], 4).tolist()}
     if c.get("three_d"):
-        w = table(next((post / "wingOnly").rglob("coefficient.dat")))
+        w = table(last("wingOnly") / "coefficient.dat")
         out["cl_wing"], out["cd_wing"] = w["Cl"][-n:].mean(), w["Cd"][-n:].mean()
-    for line in open(next((post / "yPlus").rglob("yPlus.dat"))):
+    for line in open(last("yPlus") / "yPlus.dat"):
         part = line.split()
         if len(part) == 5 and part[1] == "wing":
             out["yplus_max"], out["yplus_mean"] = float(part[3]), float(part[4])
     log = (root / "log.checkMesh").read_text()
     out["cells"] = int([x for x in log.splitlines() if x.strip().startswith("cells:")][0].split()[1])
 
-    skin = {p.name.split("_")[0]: np.loadtxt(p) for p in (post / "skin").rglob("*.raw")}
+    skin = {p.name.split("_")[0]: np.loadtxt(p) for p in last("skin").glob("*.raw")}
     p, tau = skin["p"], skin["wallShearStress"]
     # back into the wing's own axes: 0 at the nose, 1 at the trailing edge, as the pressure taps are placed
     outline = mesh.place(mesh.section(), c["alpha"], c["height"])
@@ -201,7 +217,7 @@ def read(root, c):
         q = np.random.default_rng(0).permutation(len(p))[:24000]
         np.savez_compressed(root / "surface.npz", xyz=p[q, :3].astype("f4"), cp=(2 * p[q, 3]).astype("f4"))
 
-    cut = {q.name.split("_")[0]: np.loadtxt(q) for q in (post / "slice").rglob("*.raw")}
+    cut = {q.name.split("_")[0]: np.loadtxt(q) for q in last("slice").glob("*.raw")}
     near = lambda t: t[(t[:, 0] > -0.6) & (t[:, 0] < 2.0) & (t[:, 1] < 1.0)]
     u, pr = near(cut["U"]), near(cut["p"])
     gx, gy = np.meshgrid(np.linspace(*WINDOW[:2], GRID[0]), np.linspace(*WINDOW[2:], GRID[1]))
@@ -233,7 +249,10 @@ def run(c, results="results"):
                                IMAGE, "/case/run.sh"], capture_output=True, text=True)
         if done.returncode:
             last = max(root.glob("log.*"), key=lambda f: f.stat().st_mtime, default=None)
-            raise RuntimeError(done.stderr[-800:] + (f"\n{last.name}\n" + last.read_text()[-3000:] if last else ""))
+            lines = last.read_text().splitlines() if last else []
+            check = (root / "log.checkMesh").read_text()[-1500:] if (root / "log.checkMesh").exists() else ""
+            solved = [x for x in lines if "Solving for" in x or x.startswith(("Time =", "bounding", "--> FOAM"))]
+            raise RuntimeError("\n".join([done.stderr[-500:], check, str(last), *lines[-12:], *solved[:25], "...", *solved[-45:]]))
         out = read(root, c)
         for extra in ("flow", "surface"):
             if (root / f"{extra}.npz").exists():
@@ -243,7 +262,7 @@ def run(c, results="results"):
         print(name(c), {k: out[k] for k in ("cl", "cd", "cl_std", "yplus_max", "separation", "cells", "minutes")})
     except Exception as e:
         import traceback
-        (keep / f"{name(c)}.failed.txt").write_text(traceback.format_exc()[-6000:])
+        (keep / f"{name(c)}.failed.txt").write_text(traceback.format_exc()[-12000:])
         print(name(c), "FAILED", str(e)[-1500:])
 
 
