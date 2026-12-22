@@ -1,0 +1,126 @@
+Traceback (most recent call last):
+  File "/home/runner/work/f1-podium-predictor/f1-podium-predictor/cfd/front_wing/case.py", line 255, in run
+    raise RuntimeError("\n".join([done.stderr[-500:], check, str(last), *lines[-12:], *solved[:25], "...", *solved[-45:]]))
+RuntimeError: /case/run.sh: line 12:   227 Floating point exception(core dumped) simpleFoam > log.simpleFoam 2>&1
+
+   599      1198     ok (non-closed singly connected)  
+    ".*"                294289   204056   ok (closed singly connected)      
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    air                 146343       204056       13.99174     (-8 0 0) (12 7 0.1)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-8 0 0) (12 7 0.1)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (2.339061e-19 9.105792e-18 -5.120108e-16) OK.
+ ***High aspect ratio cells found, Max aspect ratio: 16514.89, number of cells 828
+  <<Writing 828 cells with high aspect ratio to set highAspectRatioCells
+    Minimum face area = 2.075e-11. Maximum face area = 0.09977045.  Face area magnitudes OK.
+    Min volume = 2.075e-12. Max volume = 0.009977045.  Total volume = 13.99174.  Cell volumes OK.
+    Mesh non-orthogonality Max: 77.97884 average: 3.120746
+   *Number of severely non-orthogonal (> 70 degrees) faces: 8.
+    Non-orthogonality check OK.
+  <<Writing 8 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+    Max skewness = 1.723805 OK.
+    Coupled point location match (average 0) OK.
+
+Failed 1 mesh checks.
+
+End
+
+
+runs/2d_sst_a1_h0.224_finest/log.simpleFoam
+#2  ? in /lib/x86_64-linux-gnu/libc.so.6
+#3  Foam::GAMGSolver::scale(Foam::Field<double>&, Foam::Field<double>&, Foam::lduMatrix const&, Foam::FieldField<Foam::Field, double> const&, Foam::UPtrList<Foam::lduInterfaceField const> const&, Foam::Field<double> const&, unsigned char) const in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#4  Foam::GAMGSolver::Vcycle(Foam::PtrList<Foam::lduMatrix::smoother> const&, Foam::Field<double>&, Foam::Field<double> const&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::Field<double>&, Foam::PtrList<Foam::Field<double> >&, Foam::PtrList<Foam::Field<double> >&, unsigned char) const in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#5  Foam::GAMGSolver::solve(Foam::Field<double>&, Foam::Field<double> const&, unsigned char) const in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/lib/libOpenFOAM.so
+#6  Foam::fvMatrix<double>::solveSegregated(Foam::dictionary const&) in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so
+#7  ? in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so
+#8  Foam::fvMesh::solve(Foam::fvMatrix<double>&, Foam::dictionary const&) const in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/lib/libfiniteVolume.so
+#9  ? in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/bin/simpleFoam
+#10  ? in /lib/x86_64-linux-gnu/libc.so.6
+#11  __libc_start_main in /lib/x86_64-linux-gnu/libc.so.6
+#12  ? in /usr/lib/openfoam/openfoam2412/platforms/linux64GccDPInt32Opt/bin/simpleFoam
+=============
+Time = 1
+smoothSolver:  Solving for Ux, Initial residual = 0.1180352, Final residual = 0.007460933, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.2878723, Final residual = 0.0168579, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.04613515, No Iterations 7
+smoothSolver:  Solving for omega, Initial residual = 0.01074814, Final residual = 0.000357149, No Iterations 2
+bounding omega, min: -12993.89 max: 2214960 average: 17876.84
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 0.002167674, No Iterations 2
+Time = 2
+smoothSolver:  Solving for Ux, Initial residual = 0.06672969, Final residual = 0.004801851, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.1620264, Final residual = 0.01041591, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.1364453, Final residual = 0.005353621, No Iterations 8
+smoothSolver:  Solving for omega, Initial residual = 0.03071121, Final residual = 3.766911e-06, No Iterations 2
+bounding omega, min: -62.72668 max: 2214962 average: 14242.52
+smoothSolver:  Solving for k, Initial residual = 0.3438005, Final residual = 0.0002955352, No Iterations 2
+Time = 3
+smoothSolver:  Solving for Ux, Initial residual = 0.04083206, Final residual = 0.003031936, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.08028827, Final residual = 0.006078453, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.08684465, Final residual = 0.00360622, No Iterations 10
+smoothSolver:  Solving for omega, Initial residual = 0.002343063, Final residual = 2.822252e-06, No Iterations 2
+bounding omega, min: -9.52179 max: 2214970 average: 13722.64
+smoothSolver:  Solving for k, Initial residual = 0.1632725, Final residual = 0.0001609456, No Iterations 2
+Time = 4
+smoothSolver:  Solving for Ux, Initial residual = 0.0324351, Final residual = 0.00263268, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.05095291, Final residual = 0.004338726, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.06837743, Final residual = 0.002748318, No Iterations 14
+...
+smoothSolver:  Solving for k, Initial residual = 0.1756722, Final residual = 0.00240615, No Iterations 2
+bounding k, min: -0.02118594 max: 692.5879 average: 0.08859465
+Time = 32
+smoothSolver:  Solving for Ux, Initial residual = 0.5624977, Final residual = 0.0104303, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.6645621, Final residual = 0.008392279, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.9335131, Final residual = 0.05076152, No Iterations 1000
+smoothSolver:  Solving for omega, Initial residual = 0.1440696, Final residual = 0.00595746, No Iterations 2
+bounding omega, min: -1.406658e+08 max: 1.981688e+09 average: 69105.48
+smoothSolver:  Solving for k, Initial residual = 0.06989466, Final residual = 0.0006847872, No Iterations 2
+bounding k, min: -0.9825324 max: 777.8534 average: 0.1278013
+Time = 33
+smoothSolver:  Solving for Ux, Initial residual = 0.7430178, Final residual = 0.000205107, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.4385218, Final residual = 0.0008928977, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.7974456, Final residual = 0.03633488, No Iterations 34
+smoothSolver:  Solving for omega, Initial residual = 0.4312393, Final residual = 0.007769996, No Iterations 2
+bounding omega, min: -4151168 max: 5.945084e+08 average: 118981.7
+smoothSolver:  Solving for k, Initial residual = 0.05572143, Final residual = 0.0007529666, No Iterations 2
+bounding k, min: -82.42973 max: 5248.867 average: 0.2848467
+Time = 34
+smoothSolver:  Solving for Ux, Initial residual = 0.3458561, Final residual = 0.02035535, No Iterations 12
+smoothSolver:  Solving for Uy, Initial residual = 0.5687735, Final residual = 0.01971132, No Iterations 10
+GAMG:  Solving for p, Initial residual = 0.5452041, Final residual = 0.04146828, No Iterations 1000
+smoothSolver:  Solving for omega, Initial residual = 0.1314717, Final residual = 0.003724027, No Iterations 2
+bounding omega, min: -2.340139e+07 max: 4.478058e+08 average: 169332.3
+smoothSolver:  Solving for k, Initial residual = 0.007309687, Final residual = 0.0001517493, No Iterations 2
+bounding k, min: -2.022319 max: 1942.945 average: 0.277974
+Time = 35
+smoothSolver:  Solving for Ux, Initial residual = 0.7002215, Final residual = 0.02307345, No Iterations 8
+smoothSolver:  Solving for Uy, Initial residual = 0.6506078, Final residual = 0.03342692, No Iterations 8
+GAMG:  Solving for p, Initial residual = 0.9999253, Final residual = 0.03041912, No Iterations 5
+smoothSolver:  Solving for omega, Initial residual = 0.5382142, Final residual = 0.004232313, No Iterations 2
+bounding omega, min: -4818628 max: 7.950316e+08 average: 160107.3
+smoothSolver:  Solving for k, Initial residual = 0.03696524, Final residual = 0.000446577, No Iterations 2
+bounding k, min: -11.84289 max: 1903.042 average: 0.2520759
+Time = 36
+smoothSolver:  Solving for Ux, Initial residual = 0.7985042, Final residual = 0.0777572, No Iterations 20
+smoothSolver:  Solving for Uy, Initial residual = 0.8301956, Final residual = 0.04854924, No Iterations 30
+GAMG:  Solving for p, Initial residual = 0.9999964, Final residual = 2.535302, No Iterations 1000
+smoothSolver:  Solving for omega, Initial residual = 0.6882688, Final residual = 0.00192847, No Iterations 2
+bounding omega, min: -4585550 max: 4.014617e+08 average: 141920.1
+smoothSolver:  Solving for k, Initial residual = 0.2384243, Final residual = 0.003978233, No Iterations 2
+bounding k, min: -1.014114 max: 914.8064 average: 0.2250024
+Time = 37
+smoothSolver:  Solving for Ux, Initial residual = 0.801395, Final residual = 0.03814934, No Iterations 52
+smoothSolver:  Solving for Uy, Initial residual = 0.6197958, Final residual = 0.600801, No Iterations 1000
