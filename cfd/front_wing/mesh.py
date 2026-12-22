@@ -71,10 +71,12 @@ def build(alpha, height, level, out, three_d=False, wall_y=4e-5, spans=None, inn
     g = [geo.addPoint(x, 0, 0) for x in ground_x]
     ground = [geo.addLine(a, b) for a, b in zip(g, g[1:])]
     near = min(0.010, 0.09 * height) * k
+    # Growth per cell shrinks with the cells, so every level has the same spacing pattern. Without the
+    # power of k the growth compounds over more cells and the finest mesh gets a sliver at x = 3.
     for line, (n, ratio) in zip(ground, [(round(45 / k), -1.09), (round(0.8 / (2.5 * near)) + 8, -1.02),
                                          (round(1.5 / near), 1.0), (round(1.7 / (2.2 * near)) + 10, 1.015),
                                          (round(50 / k), 1.09)]):
-        geo.mesh.setTransfiniteCurve(line, n + 1, "Progression", ratio)
+        geo.mesh.setTransfiniteCurve(line, n + 1, "Progression", math.copysign(abs(ratio) ** k, ratio))
     t1, t0 = geo.addPoint(x1, top, 0), geo.addPoint(x0, top, 0)
     outlet, roof, inlet = geo.addLine(g[-1], t1), geo.addLine(t1, t0), geo.addLine(t0, g[0])
     loop = geo.addCurveLoop(body + [base])

@@ -116,7 +116,7 @@ relaxationFactors { equations { U 0.8; k 0.7; omega 0.7; nuTilda 0.7; } fields {
     solution.write_text(solution.read_text().replace("PRESSURE", {
         "gamg": "solver GAMG; smoother GaussSeidel; tolerance 1e-8; relTol 0.05;",
         "dic": "solver GAMG; smoother DICGaussSeidel; tolerance 1e-9; relTol 0.01; maxIter 60;",
-        "pcg": "solver PCG; preconditioner FDIC; tolerance 1e-9; relTol 0.02; maxIter 600;"}[c.get("p_solver", "gamg")]))
+        "pcg": "solver PCG; preconditioner FDIC; tolerance 1e-9; relTol 0.02; maxIter 600;"}[c.get("p_solver", "dic" if three_d else "gamg")]))
     write(root / "system/decomposeParDict", "numberOfSubdomains 4;\nmethod scotch;\n")
     kinds = {"back": "symmetryPlane" if three_d else "empty", "front": "patch" if three_d else "empty",
              "wing": "wall", "ground": "wall", **({"tip": "wall"} if three_d else {})}

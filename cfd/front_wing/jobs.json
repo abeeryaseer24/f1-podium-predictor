@@ -1,130 +1,267 @@
 [
  {
-  "id": "t_base",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 700,
-    "tag": "base"
-   }
-  ]
- },
- {
-  "id": "t_nogentle",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 700,
-    "tag": "nogentle",
-    "gentle": 0
-   }
-  ]
- },
- {
-  "id": "t_ground",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 700,
-    "tag": "ground",
-    "ground_y": 0.001
-   }
-  ]
- },
- {
-  "id": "t_dic",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 700,
-    "tag": "dic",
-    "p_solver": "dic"
-   }
-  ]
- },
- {
-  "id": "t_pcg",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 700,
-    "tag": "pcg",
-    "p_solver": "pcg"
-   }
-  ]
- },
- {
-  "id": "t_both",
-  "workers": 1,
-  "cases": [
-   {
-    "alpha": 1,
-    "height": 0.224,
-    "level": "coarse",
-    "three_d": true,
-    "steps": 700,
-    "tag": "both",
-    "ground_y": 0.001,
-    "p_solver": "dic"
-   }
-  ]
- },
- {
-  "id": "finest",
+  "id": "grid2d",
   "workers": 4,
   "cases": [
    {
     "alpha": 1,
-    "height": 0.224,
-    "steps": 9000,
+    "height": 0.09,
     "level": "finest",
-    "tag": "ground",
-    "ground_y": 0.001
+    "steps": 9000
    },
    {
     "alpha": 1,
     "height": 0.224,
-    "steps": 9000,
     "level": "finest",
-    "tag": "dic",
-    "p_solver": "dic"
+    "steps": 9000
+   },
+   {
+    "alpha": 1,
+    "height": 0.09,
+    "level": "fine",
+    "steps": 5000
    },
    {
     "alpha": 1,
     "height": 0.224,
-    "steps": 9000,
-    "level": "finest",
-    "tag": "both",
-    "ground_y": 0.001,
-    "p_solver": "dic"
+    "level": "fine",
+    "steps": 5000
+   },
+   {
+    "alpha": 1,
+    "height": 0.09,
+    "level": "coarse",
+    "steps": 5000
    },
    {
     "alpha": 1,
     "height": 0.224,
-    "steps": 9000,
-    "level": "finest",
-    "tag": "pcg",
-    "p_solver": "pcg"
+    "level": "coarse",
+    "steps": 5000
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.067",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.067,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.09",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.09,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.134",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.134,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.179",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.179,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.224",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.313",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.313,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.448",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.448,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_coarse_0.671",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.671,
+    "level": "coarse",
+    "three_d": true,
+    "steps": 1000,
+    "gentle": 200
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.067",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.067,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.09",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.09,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.134",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.134,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.179",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.179,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.224",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.224,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.313",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.313,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.448",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.448,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
+   }
+  ]
+ },
+ {
+  "id": "3d_medium_0.671",
+  "workers": 1,
+  "cases": [
+   {
+    "alpha": 1,
+    "height": 0.671,
+    "level": "medium",
+    "three_d": true,
+    "steps": 1500,
+    "gentle": 300
    }
   ]
  }
