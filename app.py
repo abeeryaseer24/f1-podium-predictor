@@ -132,10 +132,13 @@ PAGES = {
         st.Page("app_pages/tyre_science.py", title="Tyre Physics"),
         st.Page("app_pages/energy_lab.py", title="Energy Lab"),
         st.Page("app_pages/wind_tunnel_view.py", title="Wind Tunnel"),
-        st.Page("app_pages/front_wing_study.py", title="Front Wing Study"),
         st.Page("app_pages/porpoising_lab.py", title="Porpoising Lab"),
         st.Page("app_pages/dirty_air_lab.py", title="Dirty Air Lab"),
         st.Page("app_pages/engine_room.py", title="Engine Room"),
+    ],
+    "Studies": [
+        st.Page("app_pages/my_studies.py", title="My Studies"),
+        st.Page("app_pages/front_wing_study.py", title="Front Wing Study"),
     ],
     "Ladder": [
         st.Page("app_pages/ladder_series.py", title="Feeder Series"),
@@ -278,6 +281,7 @@ TAGLINES = {
     "Transmission": "Module 6: the seamless-shift gearbox, gear ratios, the clutch and the drivetrain.",
     "Brakes": "Module 7: carbon-carbon brakes, brake-by-wire, bias, cooling, and the numbers behind a braking zone.",
     "Wind Tunnel": "A live airflow simulation in your browser: wings, flaps, separation and the wake.",
+    "My Studies": "Whole experiments, start to finish: the question, the method, what broke, and how far to trust the answer.",
     "Front Wing Study": "A real front wing solved in OpenFOAM at 63 angles and heights, checked against its wind tunnel tests.",
     "Engine Penalty Planner": "Where to fit new power units for the cheapest grid penalties, circuit by circuit.",
     "Failure Watch": "Did a car's lap times warn of trouble before it retired? An honest early-warning test.",

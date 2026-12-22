@@ -74,6 +74,32 @@ st.altair_chart(dress(base.transform_filter("datum.Source != 'Wind tunnel'").mar
 if not taps:
     st.caption("Measured pressures are shown at 1° and 37, 63 or 125 mm.")
 
+solved = F.three_d()
+if solved:
+    section("The whole wing in 3D", "Both halves with their endplates, at 1°. Colour is the pressure on the surface: red pulls the wing down.")
+    near = min(solved, key=lambda r: abs(r["height"] - height))
+    F.wing_3d(near, st.session_state.get("dark", True))
+    st.markdown(F.ramp_key("Pressure"), unsafe_allow_html=True)
+    st.caption(f"Shown at {near['height'] * F.CHORD_MM:.0f} mm. The middle works hardest: Cl {near['span'][0][1]:.2f} there, "
+               f"{near['cl_wing']:.2f} for the whole wing, because air leaks round the tips.")
+    cl = exp["cl_height"]
+    rows = [(r["height"], r["cl"], "OpenFOAM, 3D") for r in solved]
+    rows += [(h, v, name) for key, name in (("fixed", "Wind tunnel, tripped"), ("free", "Wind tunnel, clean"))
+             for h, v in zip(cl["h"], cl[key])]
+    df = pd.DataFrame(rows, columns=["h", "Downforce, CL", "Source"])
+    df["Ride height (mm)"] = df["h"] * F.CHORD_MM
+    names = ["OpenFOAM, 3D", "Wind tunnel, tripped", "Wind tunnel, clean"]
+    base = alt.Chart(df).encode(
+        x=alt.X("Ride height (mm):Q", scale=alt.Scale(domain=[0, 195])),
+        y=alt.Y("Downforce, CL:Q", scale=alt.Scale(domain=[0.6, 1.8])),
+        color=alt.Color("Source:N", scale=alt.Scale(domain=names, range=[CFD, TUNNEL, OTHER]), legend=alt.Legend(orient="top", title=None)),
+        tooltip=["Source:N", alt.Tooltip("Ride height (mm):Q", format=".0f"), alt.Tooltip("Downforce, CL:Q", format=".3f")])
+    st.altair_chart(dress(base.transform_filter("datum.Source == 'OpenFOAM, 3D'").mark_line(strokeWidth=2.5, point=alt.OverlayMarkDef(size=30))
+                          + base.transform_filter("datum.Source != 'OpenFOAM, 3D'").mark_point(size=90, filled=True)).properties(height=330),
+                    use_container_width=True)
+    st.caption("Tripped means a strip near the nose made the air turbulent from the start, which is what the simulation assumes, "
+               "so those are the dots to compare with.")
+
 section("Every case", "Downforce (Cl) at each angle and height. A ~ marks a stalled, unsteady case.")
 top, low = max(r["cl"] for r in data["sweep"]), min(r["cl"] for r in data["sweep"])
 cells = {(f"{r['alpha']}°", f"{r['height'] * F.CHORD_MM:.0f} mm"):
