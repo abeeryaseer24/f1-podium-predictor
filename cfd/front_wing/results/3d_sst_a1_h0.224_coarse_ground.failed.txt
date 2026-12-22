@@ -1,0 +1,136 @@
+             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	4.8427773e+06	(4.8738378e-04 3.0791871e-01 1.1292820e+00)	2
+69             	p              	-1.1950304e+21	(-6.0339465e+00 7.5000000e-04 4.3433910e-01)	2	3.1064210e+19	(-5.5711855e+00 7.3217480e-03 6.0807475e-01)	2
+70             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	1.3749607e+15	(1.1605480e+01 2.4492300e-03 3.0542450e+00)	1
+70             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	4.8818709e+06	(1.1993692e-03 3.0976652e-01 1.1292820e+00)	2
+70             	p              	-2.7461903e+21	(-5.5711855e+00 7.5000000e-04 1.4753335e+00)	2	1.3076455e+21	(-6.5383565e+00 7.5000000e-04 7.8181040e-01)	2
+71             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	3.0035940e+15	(1.0155008e+01 2.4492300e-03 2.5128980e+00)	1
+71             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	5.7609438e+06	(1.1993692e-03 3.0976652e-01 1.1292820e+00)	2
+71             	p              	-1.5814905e+27	(-7.6874520e+00 7.5000000e-04 9.5554610e-01)	2	1.6921546e+27	(-7.6874520e+00 7.5000000e-04 1.4753335e+00)	2
+72             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	6.1046003e+18	(4.1141438e-01 3.5450810e-01 2.3682060e+00)	0
+72             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	3.7223909e+06	(1.1171715e-03 3.0979191e-01 1.1292820e+00)	2
+72             	p              	-5.5540491e+28	(1.0155008e+01 7.5000000e-04 2.5317885e+00)	1	1.2488697e+29	(4.1140950e-01 3.5501517e-01 2.3682060e+00)	0
+73             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	4.2121311e+26	(-7.6874520e+00 7.5000000e-04 1.6331965e+00)	2
+73             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	3.2510860e+06	(1.0131364e-03 3.0982408e-01 1.1292820e+00)	2
+73             	p              	-1.1175811e+38	(-7.6874520e+00 7.5000000e-04 1.1292820e+00)	2	9.5519724e+37	(-7.6874520e+00 1.5126770e-02 1.6331965e+00)	2
+
+
+      62379    46266    multiply connected (shared edge)  
+
+Detected 9833 bad edges (possibly relevant for finite-area)
+
+Checking faceZone topology for multiply connected surfaces...
+    FaceZone            Faces    Points   Surface topology                  
+    plate               13296    6399     multiply connected (shared edge)  
+  <<Writing 4586 conflicting points to set nonManifoldPoints
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    air                 703164       507051       657.8093     (-8 0 0) (12 7 4.70009)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-8 0 0) (12 7 4.70009)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (4.86846e-17 -2.691576e-16 1.85519e-19) OK.
+ ***High aspect ratio cells found, Max aspect ratio: 33056.13, number of cells 25509
+  <<Writing 25509 cells with high aspect ratio to set highAspectRatioCells
+    Minimum face area = 7.3595e-10. Maximum face area = 0.4923123.  Face area magnitudes OK.
+    Min volume = 5.653568e-12. Max volume = 0.1947581.  Total volume = 657.8093.  Cell volumes OK.
+    Mesh non-orthogonality Max: 56.71826 average: 3.405641
+    Non-orthogonality check OK.
+    Face pyramids OK.
+    Max skewness = 2.823477 OK.
+    Coupled point location match (average 0) OK.
+
+Failed 1 mesh checks.
+
+End
+
+
+runs/3d_sst_a1_h0.224_coarse_ground/log.start
+70             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	1.3749607e+15	(1.1605480e+01 2.4492300e-03 3.0542450e+00)	1
+70             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	4.8818709e+06	(1.1993692e-03 3.0976652e-01 1.1292820e+00)	2
+70             	p              	-2.7461903e+21	(-5.5711855e+00 7.5000000e-04 1.4753335e+00)	2	1.3076455e+21	(-6.5383565e+00 7.5000000e-04 7.8181040e-01)	2
+71             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	3.0035940e+15	(1.0155008e+01 2.4492300e-03 2.5128980e+00)	1
+71             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	5.7609438e+06	(1.1993692e-03 3.0976652e-01 1.1292820e+00)	2
+71             	p              	-1.5814905e+27	(-7.6874520e+00 7.5000000e-04 9.5554610e-01)	2	1.6921546e+27	(-7.6874520e+00 7.5000000e-04 1.4753335e+00)	2
+72             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	6.1046003e+18	(4.1141438e-01 3.5450810e-01 2.3682060e+00)	0
+72             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	3.7223909e+06	(1.1171715e-03 3.0979191e-01 1.1292820e+00)	2
+72             	p              	-5.5540491e+28	(1.0155008e+01 7.5000000e-04 2.5317885e+00)	1	1.2488697e+29	(4.1140950e-01 3.5501517e-01 2.3682060e+00)	0
+73             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5882520e-01 8.6867800e-02)	0	4.2121311e+26	(-7.6874520e+00 7.5000000e-04 1.6331965e+00)	2
+73             	k              	1.0000000e-12	(6.3250000e-01 0.0000000e+00 8.6867800e-02)	0	3.2510860e+06	(1.0131364e-03 3.0982408e-01 1.1292820e+00)	2
+73             	p              	-1.1175811e+38	(-7.6874520e+00 7.5000000e-04 1.1292820e+00)	2	9.5519724e+37	(-7.6874520e+00 1.5126770e-02 1.6331965e+00)	2
+Time = 1
+smoothSolver:  Solving for Ux, Initial residual = 1, Final residual = 0.01861201, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 1, Final residual = 0.01845583, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.9993973, Final residual = 0.005583713, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.0481611, No Iterations 39
+smoothSolver:  Solving for omega, Initial residual = 0.005862415, Final residual = 1.380273e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 0.0008058877, No Iterations 2
+Time = 2
+smoothSolver:  Solving for Ux, Initial residual = 0.3078723, Final residual = 0.00340282, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.4579025, Final residual = 0.00616873, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.1746837, Final residual = 0.002258715, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.2664149, Final residual = 0.01206294, No Iterations 6
+smoothSolver:  Solving for omega, Initial residual = 0.001768292, Final residual = 8.514557e-08, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.2594293, Final residual = 7.493663e-05, No Iterations 2
+Time = 3
+smoothSolver:  Solving for Ux, Initial residual = 0.04238871, Final residual = 0.0004900529, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.1359153, Final residual = 0.001917869, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.0721157, Final residual = 0.0009391064, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.2764991, Final residual = 0.01170883, No Iterations 8
+smoothSolver:  Solving for omega, Initial residual = 0.0008581535, Final residual = 7.04246e-08, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.2275402, Final residual = 2.363961e-05, No Iterations 2
+Time = 4
+smoothSolver:  Solving for Ux, Initial residual = 0.02029407, Final residual = 0.0002336157, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.06573759, Final residual = 0.0009969668, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.03564819, Final residual = 0.0004754258, No Iterations 2
+...
+smoothSolver:  Solving for Ux, Initial residual = 0.3171256, Final residual = 0.0175975, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.3655162, Final residual = 0.0006608203, No Iterations 4
+smoothSolver:  Solving for Uz, Initial residual = 0.2265407, Final residual = 0.001656817, No Iterations 4
+GAMG:  Solving for p, Initial residual = 0.7366222, Final residual = 0.03682804, No Iterations 53
+smoothSolver:  Solving for omega, Initial residual = 0.004078847, Final residual = 6.897227e-07, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0005201979, Final residual = 1.004929e-07, No Iterations 2
+Time = 69
+smoothSolver:  Solving for Ux, Initial residual = 0.5012419, Final residual = 0.0006222644, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.3553966, Final residual = 0.0005251243, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.4303996, Final residual = 0.0004869899, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.02553742, Final residual = 0.001217676, No Iterations 7
+smoothSolver:  Solving for omega, Initial residual = 0.0147202, Final residual = 7.523554e-06, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0009609528, Final residual = 1.25715e-06, No Iterations 2
+Time = 70
+smoothSolver:  Solving for Ux, Initial residual = 0.3567209, Final residual = 0.02390138, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.430872, Final residual = 0.006985043, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.3601278, Final residual = 0.0007929629, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.8717223, Final residual = 0.07178607, No Iterations 1000
+smoothSolver:  Solving for omega, Initial residual = 0.0008810129, Final residual = 9.624768e-08, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 4.784142e-06, Final residual = 1.334979e-09, No Iterations 2
+Time = 71
+smoothSolver:  Solving for Ux, Initial residual = 0.3846081, Final residual = 0.0005110238, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.2390858, Final residual = 0.0002156932, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.4807079, Final residual = 0.001100722, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.9696921, Final residual = 0.04714017, No Iterations 14
+smoothSolver:  Solving for omega, Initial residual = 0.002105622, Final residual = 2.879624e-07, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0004240508, Final residual = 1.045236e-07, No Iterations 2
+Time = 72
+smoothSolver:  Solving for Ux, Initial residual = 0.3825979, Final residual = 0.0003153131, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.3372558, Final residual = 0.000278173, No Iterations 2
+smoothSolver:  Solving for Uz, Initial residual = 0.2735333, Final residual = 0.0003075881, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.9431363, Final residual = 0.04373252, No Iterations 3
+smoothSolver:  Solving for omega, Initial residual = 0.1134889, Final residual = 1.109671e-05, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.00102205, Final residual = 1.504295e-07, No Iterations 2
+Time = 73
+smoothSolver:  Solving for Ux, Initial residual = 0.5575272, Final residual = 0.001515585, No Iterations 6
+smoothSolver:  Solving for Uy, Initial residual = 0.4805599, Final residual = 0.004843371, No Iterations 6
+smoothSolver:  Solving for Uz, Initial residual = 0.591789, Final residual = 0.04844907, No Iterations 6
+GAMG:  Solving for p, Initial residual = 0.8264171, Final residual = 0.03485837, No Iterations 3
+smoothSolver:  Solving for omega, Initial residual = 0.001586419, Final residual = 1.696723e-07, No Iterations 2
+smoothSolver:  Solving for k, Initial residual = 0.0008111937, Final residual = 2.666803e-07, No Iterations 2
+Time = 74
+smoothSolver:  Solving for Ux, Initial residual = 0.7688663, Final residual = 0.01754103, No Iterations 10
+smoothSolver:  Solving for Uy, Initial residual = 0.3579931, Final residual = 0.01317147, No Iterations 8
+smoothSolver:  Solving for Uz, Initial residual = 0.302888, Final residual = 0.01183349, No Iterations 8

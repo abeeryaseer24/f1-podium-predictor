@@ -1,0 +1,143 @@
+5	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+39             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5794035e-01 5.0000000e-02)	3.3528284e+03	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+39             	k              	1.0000000e-15	(8.2377177e+00 5.2014667e-01 5.0000000e-02)	1.1198097e+05	(2.9975473e+00 2.7053347e-02 5.0000000e-02)
+39             	p              	-5.1147861e+06	(3.0016417e+00 1.8434043e-02 5.0000000e-02)	5.2435394e+05	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+40             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5794035e-01 5.0000000e-02)	3.2604217e+03	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+40             	k              	1.0000000e-15	(8.1090337e+00 4.8174120e-01 5.0000000e-02)	6.2013548e+04	(3.0096867e+00 2.6014190e-02 5.0000000e-02)
+40             	p              	-5.2262531e+06	(3.0019203e+00 1.9292830e-02 5.0000000e-02)	5.4037351e+05	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+41             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5794035e-01 5.0000000e-02)	3.3214679e+03	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+41             	k              	1.0000000e-12	(-7.7109570e+00 0.0000000e+00 5.0000000e-02)	1.8604064e+04	(3.0096867e+00 2.6014190e-02 5.0000000e-02)
+41             	p              	-5.6696840e+06	(3.0038397e+00 1.8534123e-02 5.0000000e-02)	2.1738914e+19	(3.0169657e+00 2.2312397e-02 5.0000000e-02)
+42             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5794035e-01 5.0000000e-02)	6.5379289e+15	(3.0117557e+00 2.0148650e-02 5.0000000e-02)
+42             	k              	1.0000000e-15	(1.2000000e+01 1.5257925e-01 5.0000000e-02)	7.2651580e+04	(2.8568550e+00 5.9572530e-03 5.0000000e-02)
+42             	p              	-3.7702127e+18	(3.0189427e+00 2.0987567e-02 5.0000000e-02)	1.4960762e+19	(3.0169657e+00 2.2312397e-02 5.0000000e-02)
+43             	mag(U)         	0.0000000e+00	(1.2000000e+01 7.0073125e-04 5.0000000e-02)	2.0724014e+16	(2.9865430e+00 7.0073125e-04 5.0000000e-02)
+43             	k              	1.0000000e-15	(4.4430253e+00 1.0731092e-01 5.0000000e-02)	5.9404531e+04	(2.7835520e+00 4.9420715e-03 5.0000000e-02)
+43             	p              	-1.3349648e+30	(3.0149527e+00 2.0490997e-02 5.0000000e-02)	1.1428757e+29	(3.0140380e+00 9.7540070e-03 5.0000000e-02)
+44             	mag(U)         	0.0000000e+00	(1.2000000e+01 1.8216315e-03 5.0000000e-02)	5.5003205e+24	(1.0915925e+01 1.7174345e-02 5.0000000e-02)
+44             	k              	1.0000000e-12	(-7.7109570e+00 0.0000000e+00 5.0000000e-02)	5.7577539e+04	(2.8320560e+00 4.9420715e-03 5.0000000e-02)
+44             	p              	-4.9782419e+33	(1.0714683e+01 2.5971097e-01 5.0000000e-02)	0.0000000e+00	(1.2000000e+01 2.2500000e-04 5.0000000e-02)
+
+/case/run.sh: line 12:   227 Floating point exception(core dumped) simpleFoam > log.simpleFoam 2>&1
+
+     599      1198     ok (non-closed singly connected)  
+    ".*"                262501   172042   ok (closed singly connected)      
+
+
+Checking faceZone topology for multiply connected surfaces...
+    No faceZones found.
+
+Checking basic cellZone addressing...
+    CellZone            Cells        Points       Volume       BoundingBox
+    air                 130469       172042       13.99174     (-8 0 0) (12 7 0.1)
+
+Checking basic pointZone addressing...
+    No pointZones found.
+
+Checking geometry...
+    Overall domain bounding box (-8 0 0) (12 7 0.1)
+    Mesh has 2 geometric (non-empty/wedge) directions (1 1 0)
+    Mesh has 2 solution (non-empty) directions (1 1 0)
+    All edges aligned with or perpendicular to non-empty directions.
+    Boundary openness (-1.550432e-19 8.911317e-18 -2.42085e-14) OK.
+ ***High aspect ratio cells found, Max aspect ratio: 1651.489, number of cells 25
+  <<Writing 25 cells with high aspect ratio to set highAspectRatioCells
+    Minimum face area = 2.075e-11. Maximum face area = 0.09978035.  Face area magnitudes OK.
+    Min volume = 2.075e-12. Max volume = 0.009978035.  Total volume = 13.99174.  Cell volumes OK.
+    Mesh non-orthogonality Max: 75.35486 average: 3.409446
+   *Number of severely non-orthogonal (> 70 degrees) faces: 4.
+    Non-orthogonality check OK.
+  <<Writing 4 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+    Max skewness = 1.738318 OK.
+    Coupled point location match (average 0) OK.
+
+Failed 1 mesh checks.
+
+End
+
+
+runs/2d_sst_a1_h0.224_finest_both/log.simpleFoam
+41             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5794035e-01 5.0000000e-02)	3.3214679e+03	(2.9983827e+00 2.1390657e-02 5.0000000e-02)
+41             	k              	1.0000000e-12	(-7.7109570e+00 0.0000000e+00 5.0000000e-02)	1.8604064e+04	(3.0096867e+00 2.6014190e-02 5.0000000e-02)
+41             	p              	-5.6696840e+06	(3.0038397e+00 1.8534123e-02 5.0000000e-02)	2.1738914e+19	(3.0169657e+00 2.2312397e-02 5.0000000e-02)
+42             	mag(U)         	0.0000000e+00	(1.0000000e+00 3.5794035e-01 5.0000000e-02)	6.5379289e+15	(3.0117557e+00 2.0148650e-02 5.0000000e-02)
+42             	k              	1.0000000e-15	(1.2000000e+01 1.5257925e-01 5.0000000e-02)	7.2651580e+04	(2.8568550e+00 5.9572530e-03 5.0000000e-02)
+42             	p              	-3.7702127e+18	(3.0189427e+00 2.0987567e-02 5.0000000e-02)	1.4960762e+19	(3.0169657e+00 2.2312397e-02 5.0000000e-02)
+43             	mag(U)         	0.0000000e+00	(1.2000000e+01 7.0073125e-04 5.0000000e-02)	2.0724014e+16	(2.9865430e+00 7.0073125e-04 5.0000000e-02)
+43             	k              	1.0000000e-15	(4.4430253e+00 1.0731092e-01 5.0000000e-02)	5.9404531e+04	(2.7835520e+00 4.9420715e-03 5.0000000e-02)
+43             	p              	-1.3349648e+30	(3.0149527e+00 2.0490997e-02 5.0000000e-02)	1.1428757e+29	(3.0140380e+00 9.7540070e-03 5.0000000e-02)
+44             	mag(U)         	0.0000000e+00	(1.2000000e+01 1.8216315e-03 5.0000000e-02)	5.5003205e+24	(1.0915925e+01 1.7174345e-02 5.0000000e-02)
+44             	k              	1.0000000e-12	(-7.7109570e+00 0.0000000e+00 5.0000000e-02)	5.7577539e+04	(2.8320560e+00 4.9420715e-03 5.0000000e-02)
+44             	p              	-4.9782419e+33	(1.0714683e+01 2.5971097e-01 5.0000000e-02)	0.0000000e+00	(1.2000000e+01 2.2500000e-04 5.0000000e-02)
+Time = 1
+smoothSolver:  Solving for Ux, Initial residual = 0.1575734, Final residual = 0.010607, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.3501336, Final residual = 0.02009367, No Iterations 2
+GAMG:  Solving for p, Initial residual = 1, Final residual = 0.008664852, No Iterations 4
+smoothSolver:  Solving for omega, Initial residual = 0.007025265, Final residual = 0.0002750334, No Iterations 2
+bounding omega, min: -63093.5 max: 2214960 average: 16732.74
+smoothSolver:  Solving for k, Initial residual = 1, Final residual = 0.002498558, No Iterations 2
+Time = 2
+smoothSolver:  Solving for Ux, Initial residual = 0.0933897, Final residual = 0.006778609, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.2209728, Final residual = 0.01550146, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.1447682, Final residual = 0.001445516, No Iterations 6
+smoothSolver:  Solving for omega, Initial residual = 0.02399894, Final residual = 3.390707e-06, No Iterations 2
+bounding omega, min: -53.74205 max: 2214962 average: 13233.41
+smoothSolver:  Solving for k, Initial residual = 0.3484423, Final residual = 0.0002985411, No Iterations 2
+Time = 3
+smoothSolver:  Solving for Ux, Initial residual = 0.05622777, Final residual = 0.004212394, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.1156258, Final residual = 0.009403358, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.1119474, Final residual = 0.00075145, No Iterations 7
+smoothSolver:  Solving for omega, Initial residual = 0.001967901, Final residual = 2.557548e-06, No Iterations 2
+bounding omega, min: -7.336786 max: 2214970 average: 12718.08
+smoothSolver:  Solving for k, Initial residual = 0.1537203, Final residual = 0.0001493101, No Iterations 2
+Time = 4
+smoothSolver:  Solving for Ux, Initial residual = 0.05814316, Final residual = 0.003160265, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.07382205, Final residual = 0.006413081, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.1007477, Final residual = 0.0009799974, No Iterations 8
+...
+smoothSolver:  Solving for k, Initial residual = 0.1975524, Final residual = 0.001329535, No Iterations 2
+bounding k, min: -10423.9 max: 111981 average: 9.968306
+Time = 40
+smoothSolver:  Solving for Ux, Initial residual = 0.09376447, Final residual = 0.005614, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.1131266, Final residual = 0.005610308, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0005531498, Final residual = 4.882481e-06, No Iterations 6
+smoothSolver:  Solving for omega, Initial residual = 1, Final residual = 0.05466331, No Iterations 2
+bounding omega, min: -1.532493e+18 max: 1.011154e+19 average: 1.228328e+14
+smoothSolver:  Solving for k, Initial residual = 0.5973798, Final residual = 1.179422e-12, No Iterations 2
+bounding k, min: -17.82796 max: 62013.55 average: 7.063293
+Time = 41
+smoothSolver:  Solving for Ux, Initial residual = 0.3736039, Final residual = 0.009555823, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.1284771, Final residual = 0.002348286, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.0005490619, Final residual = 5.232118e-06, No Iterations 5
+smoothSolver:  Solving for omega, Initial residual = 0.7777943, Final residual = 0.05846784, No Iterations 2
+bounding omega, min: -3.715211e+31 max: 3.507619e+32 average: 2.26832e+27
+smoothSolver:  Solving for k, Initial residual = 0.06307145, Final residual = 3.556492e-11, No Iterations 2
+bounding k, min: -13.50995 max: 18604.06 average: 4.733851
+Time = 42
+smoothSolver:  Solving for Ux, Initial residual = 1, Final residual = 0.0544824, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 1, Final residual = 0.0367543, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.02308016, Final residual = 0.0001593012, No Iterations 4
+smoothSolver:  Solving for omega, Initial residual = 0.5384745, Final residual = 3.128467e-18, No Iterations 2
+bounding omega, min: -4.518012e+29 max: 1.052286e+32 average: 1.375109e+27
+smoothSolver:  Solving for k, Initial residual = 0.0284054, Final residual = 5.138098e-16, No Iterations 2
+bounding k, min: -5364.677 max: 72651.58 average: 23.13709
+Time = 43
+smoothSolver:  Solving for Ux, Initial residual = 0.5883267, Final residual = 0.006476228, No Iterations 2
+smoothSolver:  Solving for Uy, Initial residual = 0.6149899, Final residual = 0.008218097, No Iterations 2
+GAMG:  Solving for p, Initial residual = 0.9999999, Final residual = 0.009953145, No Iterations 23
+smoothSolver:  Solving for omega, Initial residual = 0.5384834, Final residual = 3.335032e-18, No Iterations 2
+bounding omega, min: -4.503553e+26 max: 3.156857e+31 average: 6.665964e+26
+smoothSolver:  Solving for k, Initial residual = 0.003609487, Final residual = 2.882683e-14, No Iterations 2
+bounding k, min: -26.81682 max: 59404.53 average: 12.01985
+Time = 44
+smoothSolver:  Solving for Ux, Initial residual = 0.4457721, Final residual = 0.02352096, No Iterations 30
+smoothSolver:  Solving for Uy, Initial residual = 0.5544998, Final residual = 0.03665123, No Iterations 20
+GAMG:  Solving for p, Initial residual = 0.9027942, Final residual = 0.006649856, No Iterations 8
+smoothSolver:  Solving for omega, Initial residual = 0.5384919, Final residual = 6.404363e-18, No Iterations 2
+bounding omega, min: -2.710609e+24 max: 9.470572e+30 average: 1.999851e+26
+smoothSolver:  Solving for k, Initial residual = 0.002110513, Final residual = 1.419298e-09, No Iterations 2
+bounding k, min: -2.301409 max: 57577.54 average: 10.36082
+Time = 45
+smoothSolver:  Solving for Ux, Initial residual = 0.7966527, Final residual = 0.03949571, No Iterations 30
+smoothSolver:  Solving for Uy, Initial residual = 0.588902, Final residual = 0.0264794, No Iterations 38
